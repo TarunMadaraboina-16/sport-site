@@ -39,7 +39,6 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
     primarySport: "",
   });
 
-  console.log("EditPlayerDialog formData:", formData);
 
   useEffect(() => {
     if (open) {
@@ -129,7 +128,6 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
                 <Select
                   value={formData.gender}
                   onValueChange={(value) => {
-                    console.log("Gender selected:", value);
                     setFormData({ ...formData, gender: value, customGender: "" });
                   }}
                 >
@@ -158,7 +156,6 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
               <Select
                 value={formData.primarySport}
                 onValueChange={(value) => {
-                  console.log("Primary sport selected:", value);
                   setFormData({ ...formData, primarySport: value });
                 }}
               >

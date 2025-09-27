@@ -39,7 +39,6 @@ export default function SignInForm() {
       const response = await signIn.email(data);
 
       if (response.error) {
-        console.log("SIGN_IN:", response.error.message);
         toastManager.add({ type: "error", title: response.error.message });
       } else {
         toastManager.add({ type: "success", title: "Successfully signed in!" });

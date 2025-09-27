@@ -37,7 +37,6 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
     primarySport: "",
   });
 
-  console.log("AddPlayerDialog formData:", formData);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,7 +126,6 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
                 <Select
                   value={formData.gender}
                   onValueChange={(value) => {
-                    console.log("Gender selected:", value);
                     setFormData({ ...formData, gender: value, customGender: "" });
                   }}
                 >
@@ -156,7 +154,6 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
               <Select
                 value={formData.primarySport}
                 onValueChange={(value) => {
-                  console.log("Primary sport selected:", value);
                   setFormData({ ...formData, primarySport: value });
                 }}
               >
