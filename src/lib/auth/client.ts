@@ -1,6 +1,6 @@
 import { createAuthClient } from "better-auth/react";
 
-export const { signIn, signUp, signOut, useSession, getSession } =
+export const { signIn, signUp, signOut, useSession, getSession, sendVerificationEmail, verifyEmail } =
   createAuthClient({
     baseURL: process.env.NEXT_PUBLIC_BASE_URL!,
   });
