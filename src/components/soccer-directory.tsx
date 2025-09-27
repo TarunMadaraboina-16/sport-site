@@ -30,45 +30,31 @@ type SoccerDirectoryProps = {
 export const SoccerDirectory = (props: SoccerDirectoryProps) => {
   const [data, setData] = useState<SoccerData>(props.initialData);
   const [loading, setLoading] = useState(false);
+
+  // Clean, simple filter state - exact select values only
   const [filters, setFilters] = useState<SoccerFiltersType>({
     category: "all",
     ageGroup: "",
-    skillLevel: "",
-    location: "",
     gender: "",
+    skillLevel: "",
     trainingType: "",
     search: ""
   });
-  const [cache, setCache] = useState<Map<string, SoccerData>>(new Map([
-    [JSON.stringify({
-      category: "all",
-      ageGroup: "",
-      skillLevel: "",
-      location: "",
-      gender: "",
-      trainingType: "",
-      search: ""
-    }), props.initialData]
-  ]));
 
+  // Simple update function - no caching, just send exact form values to server
   const updateFilters = (newFilters: Partial<SoccerFiltersType>) => {
     const updatedFilters = { ...filters, ...newFilters };
     setFilters(updatedFilters);
 
-    const cacheKey = JSON.stringify(updatedFilters);
-    const cachedData = cache.get(cacheKey);
-
-    if (cachedData) {
-      setData(cachedData);
-      return;
-    }
+    console.log("Client sending filters:", updatedFilters);
 
     setLoading(true);
     startTransition(async () => {
       try {
         const newData = await getSoccerData(updatedFilters);
         setData(newData);
-        setCache(prev => new Map(prev).set(cacheKey, newData));
+      } catch (error) {
+        console.error("Filter error:", error);
       } finally {
         setLoading(false);
       }
@@ -76,28 +62,25 @@ export const SoccerDirectory = (props: SoccerDirectoryProps) => {
   };
 
   const handleRefresh = async () => {
+    console.log("Refreshing data...");
+
     // Invalidate server cache with user ID check
     const result = await invalidateSoccerData(props.userId);
 
     if (result.error) {
-      // Still on cooldown
+      console.log("Refresh on cooldown, remaining:", result.remaining);
       return result;
     }
 
-    // Clear client cache and refetch
-    const cacheKey = JSON.stringify(filters);
-    setCache(prev => {
-      const newCache = new Map(prev);
-      newCache.delete(cacheKey);
-      return newCache;
-    });
-
+    // Simple refetch with current filters
     setLoading(true);
     startTransition(async () => {
       try {
         const newData = await getSoccerData(filters);
         setData(newData);
-        setCache(prev => new Map(prev).set(cacheKey, newData));
+        console.log("Data refreshed successfully");
+      } catch (error) {
+        console.error("Refresh error:", error);
       } finally {
         setLoading(false);
       }

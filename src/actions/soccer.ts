@@ -2,26 +2,30 @@
 
 import { db } from "@/db";
 import { team, player, trainer } from "@/db/schema";
-import { eq, and } from "drizzle-orm";
+import { eq, and, gte, lte } from "drizzle-orm";
 import { unstable_cache, revalidateTag } from "next/cache";
+import { AGE_GROUP_MAPPINGS } from "@/lib/utils/age-groups";
 
 type Team = typeof team.$inferSelect;
 type Player = typeof player.$inferSelect;
 type Trainer = typeof trainer.$inferSelect;
 
+// Simplified, clean filter interface
 export type SoccerFilters = {
   category: "teams" | "players" | "trainers" | "all";
-  ageGroup?: string;
-  skillLevel?: string;
-  location?: string;
-  gender?: string;
-  trainingType?: string;
-  search?: string;
+  ageGroup?: string;      // Direct select value: "U6", "U8", etc.
+  gender?: string;        // Direct select value: "male", "female", "coed"
+  skillLevel?: string;    // Direct select value: "Beginner", etc.
+  trainingType?: string;  // Direct select value: "individual", "group", "both"
+  search?: string;        // Simple text search
 };
 
 const cachedGetSoccerData = unstable_cache(
   async (filters: SoccerFilters) => {
-    const { category, ageGroup, skillLevel, gender, trainingType, search } = filters;
+    // Clear logging of all filter parameters
+    console.log("Soccer Filters Received:", JSON.stringify(filters, null, 2));
+
+    const { category, ageGroup, gender, skillLevel, trainingType, search } = filters;
 
     const results = {
       teams: [] as Team[],
@@ -29,91 +33,146 @@ const cachedGetSoccerData = unstable_cache(
       trainers: [] as Trainer[]
     };
 
-    // Fetch Teams
+    // STEP 1: Fetch Teams with SQL filters
     if (category === "all" || category === "teams") {
-      // Apply filters
-      const conditions = [eq(team.sport, "soccer"), eq(team.isActive, true)];
+      console.log("Fetching teams...");
 
+      const teamConditions = [eq(team.sport, "soccer"), eq(team.isActive, true)];
+
+      // Apply direct SQL filters
       if (ageGroup) {
-        conditions.push(eq(team.ageGroup, ageGroup));
+        console.log(`Team age group filter: ${ageGroup}`);
+        teamConditions.push(eq(team.ageGroup, ageGroup));
+      }
+      if (gender) {
+        console.log(`Team gender filter: ${gender}`);
+        teamConditions.push(eq(team.gender, gender));
       }
       if (skillLevel) {
-        conditions.push(eq(team.skillLevel, skillLevel));
+        console.log(`Team skill level filter: ${skillLevel}`);
+        teamConditions.push(eq(team.skillLevel, skillLevel));
       }
-      if (gender) {
-        conditions.push(eq(team.gender, gender));
-      }
-      // Handle search later in JavaScript for more flexible searching
 
-      results.teams = await db.select().from(team).where(and(...conditions));
+      let teams = await db.select().from(team).where(and(...teamConditions));
+      console.log(`Teams found after SQL filters: ${teams.length}`);
+
+      // Apply search filter if provided
+      if (search && search.trim()) {
+        const searchLower = search.toLowerCase().trim();
+        console.log(`Applying team search: "${searchLower}"`);
+        teams = teams.filter(t =>
+          t.name.toLowerCase().includes(searchLower) ||
+          (t.description && t.description.toLowerCase().includes(searchLower)) ||
+          (t.location && t.location.toLowerCase().includes(searchLower))
+        );
+        console.log(`Teams found after search: ${teams.length}`);
+      }
+
+      results.teams = teams;
     }
 
-    // Fetch Players
+    // STEP 2: Fetch Players with SQL filters
     if (category === "all" || category === "players") {
-      const conditions = [eq(player.primarySport, "soccer")];
+      console.log("Fetching players...");
 
+      const playerConditions = [eq(player.primarySport, "soccer")];
+
+      // Apply direct SQL filters
       if (gender) {
-        conditions.push(eq(player.gender, gender));
+        console.log(`Player gender filter: ${gender}`);
+        playerConditions.push(eq(player.gender, gender));
       }
-      // Handle search later in JavaScript for more flexible searching
 
-      results.players = await db.select().from(player).where(and(...conditions));
+      let players = await db.select().from(player).where(and(...playerConditions));
+      console.log(`Players found after SQL filters: ${players.length}`);
+
+      // Apply age group filter for players (convert U6 -> age range)
+      if (ageGroup && AGE_GROUP_MAPPINGS[ageGroup as keyof typeof AGE_GROUP_MAPPINGS]) {
+        const ageRange = AGE_GROUP_MAPPINGS[ageGroup as keyof typeof AGE_GROUP_MAPPINGS];
+        console.log(`Player age group filter: ${ageGroup} (ages ${ageRange.minAge}-${ageRange.maxAge})`);
+
+        players = players.filter(p => p.age >= ageRange.minAge && p.age <= ageRange.maxAge);
+        console.log(`Players found after age group filter: ${players.length}`);
+      }
+
+      // Apply search filter if provided
+      if (search && search.trim()) {
+        const searchLower = search.toLowerCase().trim();
+        console.log(`Applying player search: "${searchLower}"`);
+        players = players.filter(p =>
+          p.firstName.toLowerCase().includes(searchLower) ||
+          (p.lastName && p.lastName.toLowerCase().includes(searchLower))
+        );
+        console.log(`Players found after search: ${players.length}`);
+      }
+
+      results.players = players;
     }
 
-    // Fetch Trainers
+    // STEP 3: Fetch Trainers with SQL filters
     if (category === "all" || category === "trainers") {
-      const conditions = [
+      console.log("Fetching trainers...");
+
+      const trainerConditions = [
         eq(trainer.isPublic, true),
         eq(trainer.isActive, true)
       ];
 
       if (gender) {
-        conditions.push(eq(trainer.genderServed, gender));
+        console.log(`Trainer gender served filter: ${gender}`);
+        trainerConditions.push(eq(trainer.genderServed, gender));
       }
-      const allTrainers = await db.select().from(trainer).where(and(...conditions));
-      results.trainers = allTrainers.filter(t =>
+
+      let trainers = await db.select().from(trainer).where(and(...trainerConditions));
+      console.log(`All trainers found: ${trainers.length}`);
+
+      // Filter for soccer trainers
+      trainers = trainers.filter(t =>
         t.sports && Array.isArray(t.sports) && t.sports.includes("soccer")
       );
+      console.log(`Soccer trainers found: ${trainers.length}`);
+
+      // Apply age group filter
+      if (ageGroup) {
+        console.log(`Trainer age group filter: ${ageGroup}`);
+        trainers = trainers.filter(t =>
+          t.ageGroups && Array.isArray(t.ageGroups) && t.ageGroups.includes(ageGroup)
+        );
+        console.log(`Trainers found after age group filter: ${trainers.length}`);
+      }
+
+      // Apply training type filter
+      if (trainingType) {
+        console.log(`Trainer training type filter: ${trainingType}`);
+        trainers = trainers.filter(t => {
+          if (trainingType === "both") {
+            return t.trainingType === "both";
+          }
+          return t.trainingType === trainingType || t.trainingType === "both";
+        });
+        console.log(`Trainers found after training type filter: ${trainers.length}`);
+      }
+
+      // Apply search filter if provided
+      if (search && search.trim()) {
+        const searchLower = search.toLowerCase().trim();
+        console.log(`Applying trainer search: "${searchLower}"`);
+        trainers = trainers.filter(t =>
+          t.name.toLowerCase().includes(searchLower) ||
+          (t.description && t.description.toLowerCase().includes(searchLower)) ||
+          (t.primaryAddress && t.primaryAddress.toLowerCase().includes(searchLower))
+        );
+        console.log(`Trainers found after search: ${trainers.length}`);
+      }
+
+      results.trainers = trainers;
     }
 
-    // Apply age group filter for trainers
-    if (ageGroup) {
-      results.trainers = results.trainers.filter(t =>
-        t.ageGroups && Array.isArray(t.ageGroups) && t.ageGroups.includes(ageGroup)
-      );
-    }
-
-    // Apply training type filter for trainers
-    if (trainingType) {
-      results.trainers = results.trainers.filter(t => {
-        if (trainingType === "both") {
-          return t.trainingType === "both";
-        }
-        return t.trainingType === trainingType || t.trainingType === "both";
-      });
-    }
-
-    // Apply search filtering across all relevant fields
-    if (search) {
-      const searchLower = search.toLowerCase();
-
-      results.teams = results.teams.filter(t =>
-        t.name.toLowerCase().includes(searchLower) ||
-        (t.description && t.description.toLowerCase().includes(searchLower)) ||
-        (t.location && t.location.toLowerCase().includes(searchLower))
-      );
-
-      results.players = results.players.filter(p =>
-        p.firstName.toLowerCase().includes(searchLower) ||
-        (p.lastName && p.lastName.toLowerCase().includes(searchLower))
-      );
-
-      results.trainers = results.trainers.filter(t =>
-        t.name.toLowerCase().includes(searchLower) ||
-        (t.description && t.description.toLowerCase().includes(searchLower)) ||
-        (t.primaryAddress && t.primaryAddress.toLowerCase().includes(searchLower))
-      );
-    }
+    console.log("Final results:", {
+      teams: results.teams.length,
+      players: results.players.length,
+      trainers: results.trainers.length
+    });
 
     return results;
   },
