@@ -15,6 +15,13 @@
       "when": 1758985021395,
       "tag": "0001_deep_silvermane",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1759002725812,
+      "tag": "0002_shiny_nuke",
+      "breakpoints": true
     }
   ]
 }

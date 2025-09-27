@@ -17,8 +17,6 @@ export const team = pgTable("team", {
   seasonType: text("season_type"), // "full_season", "select_team"
   seasonStart: date("season_start"),
   seasonEnd: date("season_end"),
-  maxPlayers: integer("max_players").default(20),
-  currentPlayers: integer("current_players").default(0),
   registrationOpen: boolean("registration_open").default(true),
   registrationFee: integer("registration_fee"), // in cents
   practiceSchedule: text("practice_schedule"), // JSON string
