@@ -13,6 +13,7 @@ export async function deleteAccount() {
 
   try {
     await auth.api.deleteUser({
+      body: {},
       headers: await headers(),
     });
 
