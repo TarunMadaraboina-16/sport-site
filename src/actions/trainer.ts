@@ -27,10 +27,6 @@ type CreateTrainerData = {
   timeSlots?: string[];
   ageGroups?: string[];
   genderServed?: "male" | "female" | "both";
-  individualPriceMin?: number;
-  individualPriceMax?: number;
-  groupPriceMin?: number;
-  groupPriceMax?: number;
   accolades?: string[];
   certificates?: string[];
   sports: string[];
@@ -58,10 +54,6 @@ export async function createTrainer(data: CreateTrainerData) {
     timeSlots: data.timeSlots || null,
     ageGroups: data.ageGroups || null,
     genderServed: data.genderServed || null,
-    individualPriceMin: data.individualPriceMin || null,
-    individualPriceMax: data.individualPriceMax || null,
-    groupPriceMin: data.groupPriceMin || null,
-    groupPriceMax: data.groupPriceMax || null,
     accolades: data.accolades || null,
     certificates: data.certificates || null,
     sports: data.sports,
@@ -116,10 +108,6 @@ export async function updateTrainer(data: UpdateTrainerData) {
       timeSlots: data.timeSlots || null,
       ageGroups: data.ageGroups || null,
       genderServed: data.genderServed || null,
-      individualPriceMin: data.individualPriceMin || null,
-      individualPriceMax: data.individualPriceMax || null,
-      groupPriceMin: data.groupPriceMin || null,
-      groupPriceMax: data.groupPriceMax || null,
       accolades: data.accolades || null,
       certificates: data.certificates || null,
       sports: data.sports,

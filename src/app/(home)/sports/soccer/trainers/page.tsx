@@ -87,31 +87,6 @@ export default async function SoccerTrainersPage() {
                   </div>
                 )}
 
-                {(trainer.individualPriceMin || trainer.groupPriceMin) && (
-                  <div className="mb-3">
-                    <h4 className="text-sm font-medium mb-1">Pricing:</h4>
-                    <div className="text-sm text-muted-foreground space-y-1">
-                      {trainer.individualPriceMin && (
-                        <div>
-                          Individual: ${trainer.individualPriceMin / 100}
-                          {trainer.individualPriceMax &&
-                            trainer.individualPriceMax !== trainer.individualPriceMin &&
-                            ` - $${trainer.individualPriceMax / 100}`
-                          }/hr
-                        </div>
-                      )}
-                      {trainer.groupPriceMin && (
-                        <div>
-                          Group: ${trainer.groupPriceMin / 100}
-                          {trainer.groupPriceMax &&
-                            trainer.groupPriceMax !== trainer.groupPriceMin &&
-                            ` - $${trainer.groupPriceMax / 100}`
-                          }/hr
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
 
                 {trainer.willingToTravel && (
                   <div className="mb-3">

@@ -29,11 +29,6 @@ export const trainer = pgTable("trainer", {
   ageGroups: json("age_groups").$type<string[]>(), // Age groups they work with
   genderServed: text("gender_served"), // "male" | "female" | "both"
 
-  // Pricing
-  individualPriceMin: integer("individual_price_min"), // in cents
-  individualPriceMax: integer("individual_price_max"), // in cents
-  groupPriceMin: integer("group_price_min"), // in cents
-  groupPriceMax: integer("group_price_max"), // in cents
 
   // Qualifications
   accolades: json("accolades").$type<string[]>(), // Array of accolades/achievements

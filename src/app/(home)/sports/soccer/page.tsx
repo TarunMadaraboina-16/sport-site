@@ -1,8 +1,13 @@
 import { PageLayout } from "@/components/layout/page-layout";
 import { SoccerDirectory } from "@/components/soccer-directory";
 import { getSoccerData } from "@/actions/soccer";
+import { auth } from "@/lib/auth/server";
+import { headers } from "next/headers";
 
 export default async function SoccerPage() {
+  // Get user session
+  const session = await auth.api.getSession({ headers: await headers() });
+
   // Fetch initial data server-side
   const initialData = await getSoccerData({ category: "all" });
 
@@ -34,6 +39,7 @@ export default async function SoccerPage() {
       <SoccerDirectory
         initialData={initialData}
         initialFilterOptions={filterOptions}
+        userId={session?.user?.id}
       />
     </PageLayout>
   );

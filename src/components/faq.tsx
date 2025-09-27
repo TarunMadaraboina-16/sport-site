@@ -24,7 +24,7 @@ const faqs = [
   {
     question: "How do I become a trainer on the platform?",
     answer:
-      "Create an account and add a trainer profile from your dashboard. Include your experience, training types offered, pricing, age groups you work with, and contact information. Your profile will be publicly visible to parents and players looking for training.",
+      "Create an account and add a trainer profile from your dashboard. Include your experience, training types offered, age groups you work with, and contact information. Your profile will be publicly visible to parents and players looking for training.",
   },
   {
     question: "What sports are currently supported?",
@@ -47,7 +47,7 @@ export const FAQ = () => {
   return (
     <div className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-4xl">
+        <div>
           <div>
             <p className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
               Frequently Asked Questions

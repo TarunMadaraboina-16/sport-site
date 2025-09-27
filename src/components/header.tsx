@@ -4,7 +4,7 @@ import { AccountDropdown } from "@/components/account-dropdown";
 
 export const Header = () => {
   return (
-    <header className="border-b">
+    <header className="bg-muted/50 border-b">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <nav className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">

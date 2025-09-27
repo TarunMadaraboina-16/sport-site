@@ -3,7 +3,7 @@
 import { db } from "@/db";
 import { team, player, trainer } from "@/db/schema";
 import { eq, and, like } from "drizzle-orm";
-import { unstable_cache } from "next/cache";
+import { unstable_cache, revalidateTag } from "next/cache";
 
 type Team = typeof team.$inferSelect;
 type Player = typeof player.$inferSelect;
@@ -43,9 +43,7 @@ const cachedGetSoccerData = unstable_cache(
       if (gender) {
         conditions.push(eq(team.gender, gender));
       }
-      if (search) {
-        conditions.push(like(team.name, `%${search}%`));
-      }
+      // Handle search later in JavaScript for more flexible searching
 
       results.teams = await db.select().from(team).where(and(...conditions));
     }
@@ -57,9 +55,7 @@ const cachedGetSoccerData = unstable_cache(
       if (gender) {
         conditions.push(eq(player.gender, gender));
       }
-      if (search) {
-        conditions.push(like(player.firstName, `%${search}%`));
-      }
+      // Handle search later in JavaScript for more flexible searching
 
       results.players = await db.select().from(player).where(and(...conditions));
     }
@@ -74,18 +70,48 @@ const cachedGetSoccerData = unstable_cache(
       if (gender) {
         conditions.push(eq(trainer.genderServed, gender));
       }
-      if (trainingType) {
-        conditions.push(eq(trainer.trainingType, trainingType));
-      }
-      if (search) {
-        conditions.push(like(trainer.name, `%${search}%`));
-      }
-
-      // For trainers, we need to check if "soccer" is in the sports array
-      // This is a simplified version - in production you'd use proper JSON operators
       const allTrainers = await db.select().from(trainer).where(and(...conditions));
       results.trainers = allTrainers.filter(t =>
         t.sports && Array.isArray(t.sports) && t.sports.includes("soccer")
+      );
+    }
+
+    // Apply age group filter for trainers
+    if (ageGroup) {
+      results.trainers = results.trainers.filter(t =>
+        t.ageGroups && Array.isArray(t.ageGroups) && t.ageGroups.includes(ageGroup)
+      );
+    }
+
+    // Apply training type filter for trainers
+    if (trainingType) {
+      results.trainers = results.trainers.filter(t => {
+        if (trainingType === "both") {
+          return t.trainingType === "both";
+        }
+        return t.trainingType === trainingType || t.trainingType === "both";
+      });
+    }
+
+    // Apply search filtering across all relevant fields
+    if (search) {
+      const searchLower = search.toLowerCase();
+
+      results.teams = results.teams.filter(t =>
+        t.name.toLowerCase().includes(searchLower) ||
+        (t.description && t.description.toLowerCase().includes(searchLower)) ||
+        (t.location && t.location.toLowerCase().includes(searchLower))
+      );
+
+      results.players = results.players.filter(p =>
+        p.firstName.toLowerCase().includes(searchLower) ||
+        (p.lastName && p.lastName.toLowerCase().includes(searchLower))
+      );
+
+      results.trainers = results.trainers.filter(t =>
+        t.name.toLowerCase().includes(searchLower) ||
+        (t.description && t.description.toLowerCase().includes(searchLower)) ||
+        (t.primaryAddress && t.primaryAddress.toLowerCase().includes(searchLower))
       );
     }
 
@@ -100,5 +126,41 @@ const cachedGetSoccerData = unstable_cache(
 
 export async function getSoccerData(filters: SoccerFilters) {
   return cachedGetSoccerData(filters);
+}
+
+// Store last refresh times per user in memory (in production, use Redis/KV store)
+const lastRefreshMap = new Map<string, number>();
+
+export async function invalidateSoccerData(userId?: string) {
+  "use server";
+
+  const now = Date.now();
+  const cooldownMs = 5 * 60 * 1000; // 5 minutes
+
+  // Check if user has refreshed recently
+  if (userId) {
+    const lastRefresh = lastRefreshMap.get(userId);
+    if (lastRefresh && (now - lastRefresh) < cooldownMs) {
+      // Return error with remaining time
+      return {
+        error: true,
+        lastRefresh,
+        remaining: cooldownMs - (now - lastRefresh)
+      };
+    }
+  }
+
+  // Perform the refresh
+  revalidateTag("soccer-data");
+
+  // Store the refresh time
+  if (userId) {
+    lastRefreshMap.set(userId, now);
+  }
+
+  return {
+    error: false,
+    timestamp: now
+  };
 }
 

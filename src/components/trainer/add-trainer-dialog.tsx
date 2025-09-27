@@ -56,10 +56,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
     timeSlots: [] as string[],
     ageGroups: [] as string[],
     genderServed: "",
-    individualPriceMin: "",
-    individualPriceMax: "",
-    groupPriceMin: "",
-    groupPriceMax: "",
     accolades: [] as string[],
     certificates: [] as string[],
     sports: ["soccer"],
@@ -84,10 +80,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
         timeSlots: formData.timeSlots.length > 0 ? formData.timeSlots : undefined,
         ageGroups: formData.ageGroups.length > 0 ? formData.ageGroups : undefined,
         genderServed: formData.genderServed as "male" | "female" | "both" || undefined,
-        individualPriceMin: formData.individualPriceMin ? parseInt(formData.individualPriceMin) * 100 : undefined,
-        individualPriceMax: formData.individualPriceMax ? parseInt(formData.individualPriceMax) * 100 : undefined,
-        groupPriceMin: formData.groupPriceMin ? parseInt(formData.groupPriceMin) * 100 : undefined,
-        groupPriceMax: formData.groupPriceMax ? parseInt(formData.groupPriceMax) * 100 : undefined,
         accolades: formData.accolades.length > 0 ? formData.accolades : undefined,
         certificates: formData.certificates.length > 0 ? formData.certificates : undefined,
         sports: formData.sports,
@@ -110,10 +102,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
         timeSlots: [],
         ageGroups: [],
         genderServed: "",
-        individualPriceMin: "",
-        individualPriceMax: "",
-        groupPriceMin: "",
-        groupPriceMax: "",
         accolades: [],
         certificates: [],
         sports: ["soccer"],
@@ -154,10 +142,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
       timeSlots: [],
       ageGroups: [],
       genderServed: "",
-      individualPriceMin: "",
-      individualPriceMax: "",
-      groupPriceMin: "",
-      groupPriceMax: "",
       accolades: [],
       certificates: [],
     }));
@@ -360,42 +344,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
               />
             </div>
 
-            {/* Pricing */}
-            {(formData.trainingType === "individual" || formData.trainingType === "both") && (
-              <div className="space-y-2">
-                <Label>Individual Training Price Range (per hour)</Label>
-                <div className="grid grid-cols-2 gap-2">
-                  <Input
-                    placeholder="Min ($)"
-                    value={formData.individualPriceMin}
-                    onChange={(e) => setFormData({ ...formData, individualPriceMin: e.target.value })}
-                  />
-                  <Input
-                    placeholder="Max ($)"
-                    value={formData.individualPriceMax}
-                    onChange={(e) => setFormData({ ...formData, individualPriceMax: e.target.value })}
-                  />
-                </div>
-              </div>
-            )}
-
-            {(formData.trainingType === "group" || formData.trainingType === "both") && (
-              <div className="space-y-2">
-                <Label>Group Training Price Range (per hour)</Label>
-                <div className="grid grid-cols-2 gap-2">
-                  <Input
-                    placeholder="Min ($)"
-                    value={formData.groupPriceMin}
-                    onChange={(e) => setFormData({ ...formData, groupPriceMin: e.target.value })}
-                  />
-                  <Input
-                    placeholder="Max ($)"
-                    value={formData.groupPriceMax}
-                    onChange={(e) => setFormData({ ...formData, groupPriceMax: e.target.value })}
-                  />
-                </div>
-              </div>
-            )}
           </div>
           <DialogFooter>
             <div className="flex gap-2">
