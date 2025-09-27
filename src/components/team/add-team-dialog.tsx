@@ -109,11 +109,13 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant={props.variant || "default"}>
-          Add Team
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button variant={props.variant || "default"}>
+            Add Team
+          </Button>
+        }
+      />
       <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
@@ -267,6 +269,16 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
                   onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
                 />
               </div>
+            </div>
+
+            <div className="grid items-center gap-2">
+              <Label htmlFor="website">Website</Label>
+              <Input
+                id="website"
+                value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                placeholder="https://example.com"
+              />
             </div>
           </div>
           <DialogFooter>

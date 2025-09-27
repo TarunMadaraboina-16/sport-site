@@ -116,9 +116,7 @@ export const EditTeamDialog = (props: EditTeamDialogProps) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        {props.children}
-      </DialogTrigger>
+      <DialogTrigger render={props.children} />
       <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
@@ -272,6 +270,16 @@ export const EditTeamDialog = (props: EditTeamDialogProps) => {
                   onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
                 />
               </div>
+            </div>
+
+            <div className="grid items-center gap-2">
+              <Label htmlFor="website">Website</Label>
+              <Input
+                id="website"
+                value={formData.website}
+                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                placeholder="https://example.com"
+              />
             </div>
           </div>
           <DialogFooter>
