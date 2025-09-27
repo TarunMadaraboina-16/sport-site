@@ -15,7 +15,7 @@ import { signUp } from "@/lib/auth/client";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { toast } from "sonner";
+import { toastManager } from "@/hooks/use-toast";
 import { SignUpSchema, SignUpValues } from "./validate";
 import InputStartIcon from "../components/input-start-icon";
 import InputPasswordContainer from "../components/input-password";
@@ -43,7 +43,7 @@ export default function SignUpForm() {
 
       if (response.error) {
         console.log("SIGN_UP:", response.error.status);
-        toast.error(response.error.message);
+        toastManager.add({ type: "error", title: response.error.message });
       } else {
         redirect("/account");
       }
