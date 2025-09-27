@@ -3,7 +3,9 @@
     "allow": [
       "Bash(echo $DATABASE_URL)",
       "Bash(npm run db:push:*)",
-      "Bash(git init:*)"
+      "Bash(git init:*)",
+      "Bash(git commit:*)",
+      "Bash(git add:*)"
     ],
     "deny": [],
     "ask": []
