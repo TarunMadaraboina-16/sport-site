@@ -30,11 +30,13 @@ export const AccountDropdown = () => {
           </svg>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
-          <DropdownMenuItem asChild>
-            <Link href="/account" className="w-full">
-              Account Settings
-            </Link>
-          </DropdownMenuItem>
+          <DropdownMenuItem
+            render={
+              <Link href="/account" className="w-full">
+                Account Settings
+              </Link>
+            }
+          />
           <DropdownMenuSeparator />
           <DropdownMenuItem className="text-destructive focus:text-destructive cursor-pointer">
             <SignOutButton className="w-full text-left" onSuccess={() => {

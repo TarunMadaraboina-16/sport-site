@@ -67,11 +67,13 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant={props.variant || "default"}>
-          Add Player
-        </Button>
-      </DialogTrigger>
+      <DialogTrigger
+        render={
+          <Button variant={props.variant || "default"}>
+            Add Player
+          </Button>
+        }
+      />
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>

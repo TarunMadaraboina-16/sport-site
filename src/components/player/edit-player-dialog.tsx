@@ -74,9 +74,7 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        {props.children}
-      </DialogTrigger>
+      <DialogTrigger render={props.children} />
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>

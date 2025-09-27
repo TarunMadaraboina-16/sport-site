@@ -6,8 +6,7 @@ import { PlayerType } from "@/db/schema";
 import { EditPlayerDialog } from "@/components/player/edit-player-dialog";
 import {
   AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
+  AlertDialogClose,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -15,6 +14,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 
 type PlayerActionsProps = {
   player: PlayerType;
@@ -43,14 +43,17 @@ export const PlayerActions = (props: PlayerActionsProps) => {
       </EditPlayerDialog>
 
       <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <button
-            disabled={isDeleting}
-            className="flex-1 text-sm px-3 py-1 rounded border border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground disabled:opacity-50"
-          >
-            {isDeleting ? "Removing..." : "Remove"}
-          </button>
-        </AlertDialogTrigger>
+        <AlertDialogTrigger
+          render={
+            <Button
+              disabled={isDeleting}
+              variant="outline"
+              className="flex-1 text-sm border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
+            >
+              {isDeleting ? "Removing..." : "Remove"}
+            </Button>
+          }
+        />
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Remove Player</AlertDialogTitle>
@@ -59,10 +62,10 @@ export const PlayerActions = (props: PlayerActionsProps) => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            <AlertDialogClose render={<Button variant="outline">Cancel</Button>} />
+            <Button onClick={handleDelete} variant="destructive">
               Remove Player
-            </AlertDialogAction>
+            </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
