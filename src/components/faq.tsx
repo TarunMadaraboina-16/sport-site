@@ -7,34 +7,39 @@ import {
 
 const faqs = [
   {
-    question: "How do I create my own league?",
+    question: "How do I create a team?",
     answer:
-      "Creating your own league is simple! Sign up for an account, navigate to the 'Create League' section, and follow the step-by-step setup process. You'll be able to customize rules, schedule matches, and invite teams to join.",
-  },
-  {
-    question: "Can I register multiple teams?",
-    answer:
-      "Yes, you can register and manage multiple teams under one account. This is perfect for club administrators who oversee different age groups or divisions. Each team can have its own roster, schedule, and statistics.",
+      "Sign up for an account, navigate to your account dashboard, and click 'Add Team'. Fill out the team details including name, age group, skill level, and contact information. Your team will be listed publicly for players to find and join.",
   },
   {
     question: "How do parents add their children as players?",
     answer:
-      "Parents can create a parent account and then add their children as players. Once added, they can apply to join teams on behalf of their children. Team managers will receive applications and can approve or decline them.",
+      "Parents can create an account and add their children as players from their account dashboard. Once added, they can browse teams and trainers to find the right fit for their child's age group and skill level.",
+  },
+  {
+    question: "Can I register multiple teams and players?",
+    answer:
+      "Yes, you can register and manage multiple teams and players under one account. This is perfect for club administrators or parents with multiple children in sports.",
+  },
+  {
+    question: "How do I become a trainer on the platform?",
+    answer:
+      "Create an account and add a trainer profile from your dashboard. Include your experience, training types offered, pricing, age groups you work with, and contact information. Your profile will be publicly visible to parents and players looking for training.",
   },
   {
     question: "What sports are currently supported?",
     answer:
-      "We currently support Soccer with full features. Basketball, Football, Tennis, and other sports are coming soon. Each sport will have customized features specific to its rules and requirements.",
+      "We currently support Soccer with full features. More sports will be added in the future based on user demand.",
   },
   {
     question: "Is there a cost to use the platform?",
     answer:
-      "The platform is completely free to use. This includes creating leagues, registering teams, managing rosters, and all player registration features.",
+      "The platform is completely free to use. This includes creating teams, adding players, trainer profiles, and browsing all available options.",
   },
   {
-    question: "How do I find leagues or teams to join?",
+    question: "How do I find teams or trainers in my area?",
     answer:
-      "Use our browse feature to search for leagues and teams in your area. You can filter by sport, age group, skill level, and location. Each listing shows details about the league/team including requirements and how to apply.",
+      "Use the soccer directory to browse teams, players, and trainers. You can filter by age group, skill level, gender, training type, and search by name or location to find exactly what you're looking for.",
   },
 ];
 
@@ -49,11 +54,7 @@ export const FAQ = () => {
               Frequently Asked Questions
             </p>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
-              Can&apos;t find what you&apos;re looking for? Feel free to{" "}
-              <a href="/contact" className="font-semibold text-primary hover:text-primary/80">
-                contact our support team
-              </a>
-              .
+              Find answers to common questions about using the platform.
             </p>
           </div>
 

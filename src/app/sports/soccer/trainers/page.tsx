@@ -16,7 +16,7 @@ export default async function SoccerTrainersPage() {
       description="Find qualified soccer trainers in your area"
       breadcrumbs={[
         { label: "Home", href: "/" },
-        { label: "Sports", href: "/sports" },
+        { label: "Sports", href: "/" },
         { label: "Soccer", href: "/sports/soccer" },
         { label: "Trainers" }
       ]}
