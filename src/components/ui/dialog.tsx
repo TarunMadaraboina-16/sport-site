@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Dialog as BaseDialog } from "@base-ui-components/react"
 import { XIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 import { cn } from "@/lib/utils"
 
@@ -23,9 +24,18 @@ function DialogTrigger({
 }
 
 function DialogClose({
+	render = <Button variant="ghost" size="icon-sm" />,
 	...props
-}: React.ComponentProps<typeof BaseDialog.Close>) {
-	return <BaseDialog.Close data-slot="dialog-close" {...props} />
+}: React.ComponentProps<typeof BaseDialog.Close> & {
+	render?: React.ReactElement
+}) {
+	return (
+		<BaseDialog.Close
+			data-slot="dialog-close"
+			render={render}
+			{...props}
+		/>
+	)
 }
 
 function DialogOverlay({
@@ -72,8 +82,8 @@ function DialogContent({
 			>
 				{children}
 				{showCloseButton && (
-					<DialogClose className="ring-offset-popover focus:ring-ring text-muted-foreground absolute top-4 right-4 rounded-xs opacity-50 transition-opacity hover:opacity-100 focus:ring-[3px] focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
-						<XIcon />
+					<DialogClose className="absolute top-4 right-4">
+						<XIcon className="h-4 w-4" />
 						<span className="sr-only">Close</span>
 					</DialogClose>
 				)}
@@ -86,7 +96,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 	return (
 		<div
 			data-slot="dialog-header"
-			className={cn("flex flex-col gap-2 text-center sm:text-left", className)}
+			className={cn("flex flex-col gap-2 text-left", className)}
 			{...props}
 		/>
 	)

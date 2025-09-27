@@ -1,5 +1,7 @@
 import * as React from "react"
 import { AlertDialog as BaseAlertDialog } from "@base-ui-components/react/alert-dialog"
+import { XIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 import { cn } from "@/lib/utils"
 
@@ -22,9 +24,18 @@ function AlertDialogPortal({
 }
 
 function AlertDialogClose({
+	render = <Button variant="ghost" size="icon-sm" />,
 	...props
-}: React.ComponentProps<typeof BaseAlertDialog.Close>) {
-	return <BaseAlertDialog.Close data-slot="alert-dialog-close" {...props} />
+}: React.ComponentProps<typeof BaseAlertDialog.Close> & {
+	render?: React.ReactElement
+}) {
+	return (
+		<BaseAlertDialog.Close
+			data-slot="alert-dialog-close"
+			render={render}
+			{...props}
+		/>
+	)
 }
 
 function AlertDialogOverlay({
@@ -46,8 +57,11 @@ function AlertDialogOverlay({
 function AlertDialogContent({
 	className,
 	children,
+	showCloseButton = false,
 	...props
-}: React.ComponentProps<typeof BaseAlertDialog.Popup>) {
+}: React.ComponentProps<typeof BaseAlertDialog.Popup> & {
+	showCloseButton?: boolean
+}) {
 	return (
 		<AlertDialogPortal>
 			<AlertDialogOverlay />
@@ -67,6 +81,12 @@ function AlertDialogContent({
 				{...props}
 			>
 				{children}
+				{showCloseButton && (
+					<AlertDialogClose className="absolute top-4 right-4">
+						<XIcon className="h-4 w-4" />
+						<span className="sr-only">Close</span>
+					</AlertDialogClose>
+				)}
 			</BaseAlertDialog.Popup>
 		</AlertDialogPortal>
 	)
@@ -79,7 +99,7 @@ function AlertDialogHeader({
 	return (
 		<div
 			data-slot="alert-dialog-header"
-			className={cn("flex flex-col gap-2 text-center sm:text-left", className)}
+			className={cn("flex flex-col gap-2 text-left", className)}
 			{...props}
 		/>
 	)
