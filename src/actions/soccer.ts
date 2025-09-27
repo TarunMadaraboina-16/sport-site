@@ -4,7 +4,6 @@ import { db } from "@/db";
 import { team, player, trainer } from "@/db/schema";
 import { eq, and, like } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
-import { revalidateTag } from "next/cache";
 
 type Team = typeof team.$inferSelect;
 type Player = typeof player.$inferSelect;

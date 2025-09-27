@@ -1,7 +1,5 @@
 import { pgTable, text, timestamp, boolean } from "drizzle-orm/pg-core";
 import { generateId } from "better-auth";
-import { league } from "./league";
-import { team } from "./team";
 
 export const leagueTeam = pgTable("league_team", {
   id: text("id").primaryKey().$defaultFn(() => generateId()),

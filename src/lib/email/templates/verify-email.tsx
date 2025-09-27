@@ -54,7 +54,7 @@ export const VerifyEmailTemplate = (props: VerifyEmailProps) => {
           </Link>
 
           <Text style={footer}>
-            If you didn't create an account with Sports Site, you can safely ignore this email.
+            If you didn&apos;t create an account with Sports Site, you can safely ignore this email.
           </Text>
         </Container>
       </Body>

@@ -3,7 +3,7 @@
 import { db } from "@/db";
 import { team, TeamType } from "@/db/schema";
 import { auth } from "@/lib/auth/server";
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath, revalidateTag } from "next/cache";
 

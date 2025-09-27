@@ -127,8 +127,6 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
         accolades: formData.accolades.length > 0 ? formData.accolades : undefined,
         certificates: formData.certificates.length > 0 ? formData.certificates : undefined,
         sports: formData.sports,
-        isPublic: formData.isPublic,
-        isActive: formData.isActive,
       });
       setOpen(false);
     } catch (error) {
