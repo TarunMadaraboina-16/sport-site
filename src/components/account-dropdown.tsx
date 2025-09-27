@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useSession } from "@/lib/auth/client";
-import SignOutButton from "@/components/auth/button-signout";
+import { useRouter, usePathname } from "next/navigation";
+import { useSession, signOut } from "@/lib/auth/client";
+import { useState } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,6 +15,8 @@ import {
 export const AccountDropdown = () => {
   const { data: session, isPending, refetch } = useSession();
   const router = useRouter();
+  const pathname = usePathname();
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   if (isPending) {
     return <div className="w-16 h-6 bg-muted animate-pulse rounded"></div>;
@@ -31,18 +33,33 @@ export const AccountDropdown = () => {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-48">
           <DropdownMenuItem
-            render={
-              <Link href="/account" className="w-full">
-                Account Settings
-              </Link>
-            }
-          />
+            className="cursor-pointer"
+            onClick={() => {
+              if (pathname !== "/account") {
+                router.push("/account");
+              }
+            }}
+          >
+            Account Settings
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem className="text-destructive focus:text-destructive cursor-pointer">
-            <SignOutButton className="w-full text-left" onSuccess={() => {
-              refetch();
-              router.push("/");
-            }} />
+          <DropdownMenuItem
+            className="text-destructive focus:text-destructive cursor-pointer"
+            closeOnClick={false}
+            onClick={async () => {
+              setIsSigningOut(true);
+              try {
+                await signOut();
+                refetch();
+                router.push("/");
+              } catch (error) {
+                console.error("Sign out error:", error);
+              } finally {
+                setIsSigningOut(false);
+              }
+            }}
+          >
+            {isSigningOut ? "Signing out..." : "Sign Out"}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

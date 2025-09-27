@@ -6,6 +6,7 @@ import { getTeams } from "@/actions/team";
 import { getTrainers } from "@/actions/trainer";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { VerifyEmailButton } from "@/components/auth/verify-email-button";
 
 export default async function AccountPage() {
   const me = await getMe();
@@ -77,10 +78,6 @@ export default async function AccountPage() {
               <span className="text-sm font-medium text-muted-foreground">Email</span>
               <span>{me.email}</span>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-muted-foreground">Gender</span>
-              <span className="capitalize">{me.gender}</span>
-            </div>
           </CardContent>
         </Card>
 
@@ -96,9 +93,12 @@ export default async function AccountPage() {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium text-muted-foreground">Email Verified</span>
-              <span>
-                {me.emailVerified ? "Yes" : "No"}
-              </span>
+              <div className="flex items-center">
+                <span>
+                  {me.emailVerified ? "Yes" : "No"}
+                </span>
+                {!me.emailVerified && <VerifyEmailButton />}
+              </div>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium text-muted-foreground">Member Since</span>
