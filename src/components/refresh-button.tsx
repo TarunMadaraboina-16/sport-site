@@ -38,7 +38,7 @@ export const RefreshButton = (props: RefreshButtonProps) => {
           description: "Soccer directory data has been updated"
         });
       }
-    } catch (error) {
+    } catch {
       toastManager.add({
         type: "error",
         title: "Refresh failed",

@@ -26,7 +26,6 @@ type CreateTeamData = {
   seasonType?: "full_season" | "select_team";
   seasonStart?: string;
   seasonEnd?: string;
-  maxPlayers?: number;
   registrationFee?: number;
   practiceSchedule?: string;
   contactEmail?: string;
@@ -57,7 +56,6 @@ export async function createTeam(data: CreateTeamData) {
     seasonType: data.seasonType || null,
     seasonStart: data.seasonStart || null,
     seasonEnd: data.seasonEnd || null,
-    maxPlayers: data.maxPlayers || 20,
     registrationFee: data.registrationFee || null,
     practiceSchedule: data.practiceSchedule || null,
     contactEmail: data.contactEmail || null,
@@ -113,8 +111,7 @@ export async function updateTeam(data: UpdateTeamData) {
       seasonType: data.seasonType || null,
       seasonStart: data.seasonStart || null,
       seasonEnd: data.seasonEnd || null,
-      maxPlayers: data.maxPlayers || 20,
-      registrationFee: data.registrationFee || null,
+        registrationFee: data.registrationFee || null,
       practiceSchedule: data.practiceSchedule || null,
       contactEmail: data.contactEmail || null,
       contactPhone: data.contactPhone || null,

@@ -22,7 +22,7 @@ const buttonVariants = cva(
 					"border bg-transparent text-foreground hover:bg-accent dark:hover:bg-accent/50 hover:text-accent-foreground shadow-xs",
 				link: "text-foreground hover:underline",
 				destructive:
-					"bg-destructive hover:bg-destructive/80 dark:bg-destructive/80 text-destructive-foreground dark:hover:bg-destructive/60 dark:focus-visible:ring-destructive/40 focus-visible:ring-destructive/50 shadow-xs",
+					"bg-destructive hover:bg-destructive/90 text-white hover:text-white shadow-xs",
 			},
 			size: {
 				sm: "h-8 px-3 gap-1",
