@@ -149,9 +149,9 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
             <div className="grid grid-cols-2 gap-4">
               <div className="grid items-center gap-2">
                 <Label htmlFor="sport">Sport</Label>
-                <Select value={formData.sport} onValueChange={(value) => setFormData({ ...formData, sport: value })}>
+                <Select value={formData.sport} onValueChange={(value) => setFormData({ ...formData, sport: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select sport" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {sports.map((sport) => (
@@ -178,9 +178,9 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
             <div className="grid grid-cols-2 gap-4">
               <div className="grid items-center gap-2">
                 <Label htmlFor="ageGroup">Age Group</Label>
-                <Select value={formData.ageGroup} onValueChange={(value) => setFormData({ ...formData, ageGroup: value })}>
+                <Select value={formData.ageGroup} onValueChange={(value) => setFormData({ ...formData, ageGroup: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select age group" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {ageGroups.map((age) => (
@@ -194,9 +194,9 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
 
               <div className="grid items-center gap-2">
                 <Label htmlFor="gender">Gender</Label>
-                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value })}>
+                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select gender" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Male</SelectItem>
@@ -210,9 +210,9 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
             <div className="grid grid-cols-2 gap-4">
               <div className="grid items-center gap-2">
                 <Label htmlFor="teamType">Team Type</Label>
-                <Select value={formData.teamType} onValueChange={(value) => setFormData({ ...formData, teamType: value })}>
+                <Select value={formData.teamType} onValueChange={(value) => setFormData({ ...formData, teamType: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select team type" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="recreational">Recreational</SelectItem>
@@ -224,9 +224,9 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
 
               <div className="grid items-center gap-2">
                 <Label htmlFor="skillLevel">Skill Level</Label>
-                <Select value={formData.skillLevel} onValueChange={(value) => setFormData({ ...formData, skillLevel: value })}>
+                <Select value={formData.skillLevel} onValueChange={(value) => setFormData({ ...formData, skillLevel: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select skill level" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {skillLevels.map((level) => (

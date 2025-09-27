@@ -30,7 +30,7 @@ export const PageLayout = (props: PageLayoutProps) => {
                     <BreadcrumbPage>{breadcrumb.label}</BreadcrumbPage>
                   )}
                 </BreadcrumbItem>
-                {index < props.breadcrumbs.length - 1 && <BreadcrumbSeparator />}
+                {index < (props.breadcrumbs?.length || 0) - 1 && <BreadcrumbSeparator />}
               </React.Fragment>
             ))}
           </BreadcrumbList>

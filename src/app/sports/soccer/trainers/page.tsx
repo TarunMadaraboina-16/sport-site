@@ -3,6 +3,9 @@ import { PageLayout } from "@/components/layout/page-layout";
 import { getPublicTrainers } from "@/actions/trainer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import Image from "next/image";
+
+export const dynamic = 'force-dynamic';
 
 export default async function SoccerTrainersPage() {
   const trainers = await getPublicTrainers("soccer");
@@ -35,9 +38,11 @@ export default async function SoccerTrainersPage() {
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-3">
                   {trainer.logoUrl && (
-                    <img
+                    <Image
                       src={trainer.logoUrl}
                       alt={`${trainer.name} logo`}
+                      width={48}
+                      height={48}
                       className="w-12 h-12 rounded-full object-cover"
                     />
                   )}

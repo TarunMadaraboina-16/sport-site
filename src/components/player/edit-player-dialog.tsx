@@ -74,7 +74,7 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={props.children} />
+      <DialogTrigger render={props.children as React.ReactElement<Record<string, unknown>>} />
       <DialogContent className="sm:max-w-[425px]">
         <form onSubmit={handleSubmit}>
           <DialogHeader>
@@ -124,9 +124,9 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
                 Gender *
               </Label>
               <div className="flex gap-2">
-                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value, customGender: "" })} required>
+                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as string, customGender: "" })} required>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select gender" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Male</SelectItem>
@@ -147,9 +147,9 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
               <Label htmlFor="primarySport">
                 Primary Sport
               </Label>
-              <Select value={formData.primarySport} onValueChange={(value) => setFormData({ ...formData, primarySport: value })}>
+              <Select value={formData.primarySport} onValueChange={(value) => setFormData({ ...formData, primarySport: value as string })}>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select primary sport" />
+                  <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {sports.map((sport) => (

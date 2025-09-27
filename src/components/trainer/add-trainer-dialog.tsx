@@ -120,8 +120,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
   };
 
   const sports = ["Soccer"];
-  const daysOfWeekOptions = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-  const timeSlotOptions = ["Morning", "Noon", "Evening"];
   const ageGroupOptions = ["U6", "U8", "U10", "U12", "U14", "U16", "U18", "Adult"];
 
   const handleArrayFieldChange = (field: string, value: string, checked: boolean) => {
@@ -176,9 +174,9 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
             <div className="grid grid-cols-2 gap-4">
               <div className="grid items-center gap-2">
                 <Label htmlFor="trainerType">Trainer Type *</Label>
-                <Select value={formData.trainerType} onValueChange={(value) => setFormData({ ...formData, trainerType: value })}>
+                <Select value={formData.trainerType} onValueChange={(value) => setFormData({ ...formData, trainerType: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select trainer type" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="independent">Independent</SelectItem>
@@ -202,9 +200,9 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
             <div className="grid grid-cols-2 gap-4">
               <div className="grid items-center gap-2">
                 <Label htmlFor="trainingLocation">Training Location *</Label>
-                <Select value={formData.trainingLocation} onValueChange={(value) => setFormData({ ...formData, trainingLocation: value })}>
+                <Select value={formData.trainingLocation} onValueChange={(value) => setFormData({ ...formData, trainingLocation: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select location" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="indoor">Indoor</SelectItem>
@@ -216,9 +214,9 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
 
               <div className="grid items-center gap-2">
                 <Label htmlFor="trainingType">Training Type *</Label>
-                <Select value={formData.trainingType} onValueChange={(value) => setFormData({ ...formData, trainingType: value })}>
+                <Select value={formData.trainingType} onValueChange={(value) => setFormData({ ...formData, trainingType: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select type" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="individual">Individual</SelectItem>
@@ -242,9 +240,9 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
             <div className="grid grid-cols-2 gap-4">
               <div className="grid items-center gap-2">
                 <Label htmlFor="genderServed">Gender Served</Label>
-                <Select value={formData.genderServed} onValueChange={(value) => setFormData({ ...formData, genderServed: value })}>
+                <Select value={formData.genderServed} onValueChange={(value) => setFormData({ ...formData, genderServed: value as string })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select gender" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Male</SelectItem>
@@ -256,9 +254,9 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
 
               <div className="grid items-center gap-2">
                 <Label htmlFor="sport">Sports</Label>
-                <Select value={formData.sports[0]} onValueChange={(value) => setFormData({ ...formData, sports: [value] })}>
+                <Select value={formData.sports[0]} onValueChange={(value) => setFormData({ ...formData, sports: [value as string] })}>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select sport" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     {sports.map((sport) => (

@@ -107,7 +107,7 @@ export default async function AccountPage() {
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium text-muted-foreground">Member Since</span>
               <span>
-                {new Date(me.createdAt).toLocaleDateString()}
+                {me.createdAt ? new Date(me.createdAt).toLocaleDateString() : 'Unknown'}
               </span>
             </div>
           </CardContent>

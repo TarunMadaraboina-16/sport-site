@@ -49,7 +49,7 @@ export const FAQ = () => {
               Frequently Asked Questions
             </p>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
-              Can't find what you're looking for? Feel free to{" "}
+              Can&apos;t find what you&apos;re looking for? Feel free to{" "}
               <a href="/contact" className="font-semibold text-primary hover:text-primary/80">
                 contact our support team
               </a>
@@ -58,7 +58,7 @@ export const FAQ = () => {
           </div>
 
           <div className="mt-16">
-            <Accordion type="single" collapsible className="w-full">
+            <Accordion className="w-full">
               {faqs.map((faq, index) => (
                 <AccordionItem key={index} value={`item-${index}`}>
                   <AccordionTrigger className="text-left">

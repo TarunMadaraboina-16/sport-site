@@ -5,6 +5,7 @@ import { getTrainers } from "@/actions/trainer";
 import { redirect } from "next/navigation";
 import { AddTrainerDialog } from "@/components/trainer/add-trainer-dialog";
 import { TrainerActions } from "@/components/trainer/trainer-actions";
+import Image from "next/image";
 
 export default async function TrainersPage() {
   const me = await getMe();
@@ -40,9 +41,11 @@ export default async function TrainersPage() {
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-3">
                     {trainer.logoUrl && (
-                      <img
+                      <Image
                         src={trainer.logoUrl}
                         alt={`${trainer.name} logo`}
+                        width={48}
+                        height={48}
                         className="w-12 h-12 rounded-full object-cover"
                       />
                     )}

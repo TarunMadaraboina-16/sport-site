@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -20,7 +20,6 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
 import { createPlayer } from "@/actions/player";
 
 type AddPlayerDialogProps = {
@@ -123,9 +122,9 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
                 Gender *
               </Label>
               <div className="flex gap-2">
-                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value, customGender: "" })} required>
+                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as string, customGender: "" })} required>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select gender" />
+                    <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Male</SelectItem>
@@ -146,9 +145,9 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
               <Label htmlFor="primarySport">
                 Primary Sport
               </Label>
-              <Select value={formData.primarySport} onValueChange={(value) => setFormData({ ...formData, primarySport: value })}>
+              <Select value={formData.primarySport} onValueChange={(value) => setFormData({ ...formData, primarySport: value as string })}>
                 <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select primary sport" />
+                  <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   {sports.map((sport) => (

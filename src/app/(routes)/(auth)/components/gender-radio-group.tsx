@@ -17,7 +17,7 @@ export function GenderRadioGroup({
   return (
     <RadioGroup
       value={value}
-      onValueChange={onChange}
+      onValueChange={(val) => onChange(val as string)}
       className="grid grid-cols-3 gap-4"
     >
       {options.map((opt) => (

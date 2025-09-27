@@ -5,6 +5,7 @@ import { getTeams } from "@/actions/team";
 import { redirect } from "next/navigation";
 import { AddTeamDialog } from "@/components/team/add-team-dialog";
 import { TeamActions } from "@/components/team/team-actions";
+import Image from "next/image";
 
 export default async function TeamsPage() {
   const me = await getMe();
@@ -40,9 +41,11 @@ export default async function TeamsPage() {
                 <CardHeader className="pb-2">
                   <div className="flex items-center gap-3">
                     {team.logoUrl && (
-                      <img
+                      <Image
                         src={team.logoUrl}
                         alt={`${team.name} logo`}
+                        width={48}
+                        height={48}
                         className="w-12 h-12 rounded-full object-cover"
                       />
                     )}
