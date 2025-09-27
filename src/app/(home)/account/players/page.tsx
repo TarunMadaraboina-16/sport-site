@@ -1,10 +1,11 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { PageLayout } from "@/components/layout/page-layout";
 import { getMe } from "@/actions/user";
 import { getPlayers } from "@/actions/player";
 import { redirect } from "next/navigation";
 import { AddPlayerDialog } from "@/components/player/add-player-dialog";
 import { PlayerActions } from "@/components/player/player-actions";
+import { AccountEntityCard } from "@/components/ui/account-entity-card";
 
 export default async function PlayersPage() {
   const me = await getMe();
@@ -36,21 +37,17 @@ export default async function PlayersPage() {
         ) : (
           <>
             {players.map((player) => (
-              <Card key={player.id} className="flex flex-col">
-                <CardHeader className="pb-2">
-                  <CardTitle className="text-lg">
-                    {player.firstName} {player.lastName}
-                  </CardTitle>
-                  <CardDescription className="space-y-1">
-                    <div>Age {player.age}</div>
-                    <div className="capitalize">{player.gender}</div>
-                    {player.primarySport && <div className="capitalize">{player.primarySport}</div>}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex-1 flex flex-col justify-end pt-2">
-                  <PlayerActions player={player} />
-                </CardContent>
-              </Card>
+              <AccountEntityCard
+                key={player.id}
+                avatarFallback={player.firstName[0]}
+                title={player.firstName}
+                details={[
+                  { value: `Age ${player.age}` },
+                  { value: player.gender },
+                  ...(player.primarySport ? [{ value: player.primarySport }] : [])
+                ]}
+                actions={<PlayerActions player={player} />}
+              />
             ))}
             <Card className="border-dashed border-2 flex items-center justify-center min-h-[200px]">
               <div className="text-center">

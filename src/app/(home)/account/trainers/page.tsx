@@ -1,11 +1,11 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { PageLayout } from "@/components/layout/page-layout";
 import { getMe } from "@/actions/user";
 import { getTrainers } from "@/actions/trainer";
 import { redirect } from "next/navigation";
 import { AddTrainerDialog } from "@/components/trainer/add-trainer-dialog";
 import { TrainerActions } from "@/components/trainer/trainer-actions";
-import Image from "next/image";
+import { AccountEntityCard } from "@/components/ui/account-entity-card";
 
 export default async function TrainersPage() {
   const me = await getMe();
@@ -37,33 +37,19 @@ export default async function TrainersPage() {
         ) : (
           <>
             {trainers.map((trainer) => (
-              <Card key={trainer.id} className="flex flex-col">
-                <CardHeader className="pb-2">
-                  <div className="flex items-center gap-3">
-                    {trainer.logoUrl && (
-                      <Image
-                        src={trainer.logoUrl}
-                        alt={`${trainer.name} logo`}
-                        width={48}
-                        height={48}
-                        className="w-12 h-12 rounded-full object-cover"
-                      />
-                    )}
-                    <div className="flex-1">
-                      <CardTitle className="text-lg">{trainer.name}</CardTitle>
-                      <CardDescription className="space-y-1">
-                        <div className="capitalize">{trainer.trainerType}</div>
-                        <div className="capitalize">{trainer.trainingLocation} • {trainer.trainingType}</div>
-                        {trainer.sports && <div>{trainer.sports.join(", ")}</div>}
-                        {trainer.genderServed && <div className="capitalize">{trainer.genderServed}</div>}
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent className="flex-1 flex flex-col justify-end pt-2">
-                  <TrainerActions trainer={trainer} />
-                </CardContent>
-              </Card>
+              <AccountEntityCard
+                key={trainer.id}
+                avatarSrc={trainer.logoUrl}
+                avatarFallback={trainer.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                title={trainer.name}
+                subtitle={`${trainer.trainerType} trainer`}
+                details={[
+                  { value: `${trainer.trainingLocation} • ${trainer.trainingType}` },
+                  ...(trainer.sports ? [{ value: trainer.sports.join(", ") }] : []),
+                  ...(trainer.genderServed ? [{ value: trainer.genderServed }] : [])
+                ]}
+                actions={<TrainerActions trainer={trainer} />}
+              />
             ))}
             <Card className="border-dashed border-2 flex items-center justify-center min-h-[200px]">
               <div className="text-center">
