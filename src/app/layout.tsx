@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Providers from "@/providers";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { ToastProvider } from "@/components/ui/toast";
+import NextTopLoader from "nextjs-toploader";
 
 export const metadata: Metadata = {
   title: "Sports Site",
@@ -17,13 +18,16 @@ export default function RootLayout(props: RootLayoutProps) {
   return (
     <html lang="en">
       <body className="root">
-        <div className="min-h-screen flex flex-col">
-          <Header />
-          <main className="flex-1">
-            <Providers>{props.children}</Providers>
-          </main>
-          <Footer />
-        </div>
+        <NextTopLoader easing="ease" showSpinner={false} color="var(--primary)" />
+        <ToastProvider>
+          <div className="min-h-screen flex flex-col">
+            <Header />
+            <main className="flex-1">
+              {props.children}
+            </main>
+            <Footer />
+          </div>
+        </ToastProvider>
       </body>
     </html>
   );
