@@ -63,7 +63,7 @@ export default async function AccountPage() {
         { label: "Account" }
       ]}
     >
-      <div className="grid gap-6 md:grid-cols-2 mb-12">
+      <div className="grid gap-6 md:grid-cols-2 mb-6">
         <Card className="flex flex-col">
           <CardHeader className="pb-2">
             <CardTitle className="text-lg">Profile Information</CardTitle>

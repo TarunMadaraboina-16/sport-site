@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 
 export const AccountDropdown = () => {
   const { data: session, isPending, refetch } = useSession();
@@ -67,8 +68,12 @@ export const AccountDropdown = () => {
   }
 
   return (
-    <Link href="/signin" className="hover:text-primary transition-colors">
-      Sign In
-    </Link>
+    <Button
+      render={
+        <Link href="/signup">
+          Sign Up
+        </Link>
+      }
+    />
   );
 };
