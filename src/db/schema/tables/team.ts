@@ -1,12 +1,12 @@
-import { pgTable, text, timestamp, uuid, boolean, integer, date } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, boolean, integer, date } from "drizzle-orm/pg-core";
+import { generateId } from "better-auth";
 import { user } from "./user";
 
 export const team = pgTable("team", {
-  id: uuid("id").defaultRandom().primaryKey(),
+  id: text("id").primaryKey().$defaultFn(() => generateId()),
   name: text("name").notNull(),
   description: text("description"),
   sport: text("sport").notNull().default("soccer"),
-  managerId: text("manager_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   logoUrl: text("logo_url"),
   location: text("location"),
   ageGroup: text("age_group"), // e.g., "U12", "Adult", "All Ages"

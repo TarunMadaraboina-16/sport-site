@@ -1,11 +1,12 @@
-import { pgTable, text, timestamp, uuid, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, boolean } from "drizzle-orm/pg-core";
+import { generateId } from "better-auth";
 import { league } from "./league";
 import { team } from "./team";
 
 export const leagueTeam = pgTable("league_team", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  leagueId: uuid("league_id").notNull().references(() => league.id, { onDelete: "cascade" }),
-  teamId: uuid("team_id").notNull().references(() => team.id, { onDelete: "cascade" }),
+  id: text("id").primaryKey().$defaultFn(() => generateId()),
+  leagueId: text("league_id").notNull(),
+  teamId: text("team_id").notNull(),
   status: text("status").notNull().default("pending"), // "pending" | "approved" | "rejected"
   applicationMessage: text("application_message"),
   approvedAt: timestamp("approved_at"),

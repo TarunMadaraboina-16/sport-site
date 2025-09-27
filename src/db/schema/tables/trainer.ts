@@ -1,11 +1,11 @@
-import { pgTable, text, timestamp, uuid, boolean, integer, json } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, boolean, integer, json } from "drizzle-orm/pg-core";
+import { generateId } from "better-auth";
 import { user } from "./user";
 
 export const trainer = pgTable("trainer", {
-  id: uuid("id").defaultRandom().primaryKey(),
+  id: text("id").primaryKey().$defaultFn(() => generateId()),
   name: text("name").notNull(), // Name of Organization/Individual
   description: text("description"),
-  managerId: text("manager_id").notNull().references(() => user.id, { onDelete: "cascade" }),
 
   // Basic Information
   logoUrl: text("logo_url"),

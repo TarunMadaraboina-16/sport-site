@@ -1,9 +1,10 @@
-import { pgTable, text, timestamp, uuid, integer } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, integer } from "drizzle-orm/pg-core";
+import { generateId } from "better-auth";
 import { user } from "./user";
 
 export const player = pgTable("player", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  parentId: text("parent_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  id: text("id").primaryKey().$defaultFn(() => generateId()),
+  parentId: text("parent_id").notNull(),
   firstName: text("first_name").notNull(),
   lastName: text("last_name"),
   age: integer("age").notNull(),
