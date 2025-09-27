@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/lib/auth/client";
-import SignOutButton from "@/app/(routes)/(auth)/components/button-signout";
+import SignOutButton from "@/components/auth/button-signout";
 import {
   DropdownMenu,
   DropdownMenuContent,
