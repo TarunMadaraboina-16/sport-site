@@ -8,7 +8,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signUp } from "@/lib/auth/client";
@@ -17,11 +17,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toastManager } from "@/hooks/use-toast";
 import { SignUpSchema, SignUpValues } from "./validate";
-import InputPasswordContainer from "@/components/auth/input-password";
 import { cn } from "@/lib/utils";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function SignUpForm() {
   const [isPending, startTransition] = useTransition();
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const form = useForm<SignUpValues>({
     resolver: zodResolver(SignUpSchema),
     defaultValues: {
@@ -49,7 +51,7 @@ export default function SignUpForm() {
   const getInputClassName = (fieldName: keyof SignUpValues) =>
     cn(
       form.formState.errors[fieldName] &&
-        "border-destructive/80 text-destructive focus-visible:border-destructive/80 focus-visible:ring-destructive/20",
+      "border-destructive/80 text-destructive focus-visible:border-destructive/80 focus-visible:ring-destructive/20",
     );
 
   return (
@@ -104,14 +106,29 @@ export default function SignUpForm() {
             <FormItem>
               <FormLabel>Password</FormLabel>
               <FormControl>
-                <InputPasswordContainer>
+                <div className="relative">
                   <Input
-                    className={cn("pe-9", getInputClassName("password"))}
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    className={cn("pr-9", getInputClassName("password"))}
                     placeholder="Password"
                     disabled={isPending}
                     {...field}
                   />
-                </InputPasswordContainer>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </Button>
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -125,14 +142,29 @@ export default function SignUpForm() {
             <FormItem>
               <FormLabel>Confirm Password</FormLabel>
               <FormControl>
-                <InputPasswordContainer>
+                <div className="relative">
                   <Input
-                    className={cn("pe-9", getInputClassName("confirmPassword"))}
+                    type={showConfirmPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    className={cn("pr-9", getInputClassName("confirmPassword"))}
                     placeholder="Confirm Password"
                     disabled={isPending}
                     {...field}
                   />
-                </InputPasswordContainer>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                  >
+                    {showConfirmPassword ? (
+                      <EyeOff className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </Button>
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -140,7 +172,7 @@ export default function SignUpForm() {
         />
 
 
-        <Button type="submit" disabled={isPending} className="mt-5 w-full">
+        <Button type="submit" disabled={isPending}>
           Sign Up
         </Button>
       </form>
