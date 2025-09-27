@@ -1,6 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMe } from "@/actions/user";
 import { getPlayers } from "@/actions/player";
+import { getTeams } from "@/actions/team";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
@@ -12,6 +13,7 @@ export default async function AccountPage() {
   }
 
   const players = await getPlayers();
+  const teams = await getTeams();
 
   const managementCards = [
     {
@@ -24,8 +26,7 @@ export default async function AccountPage() {
       title: "Teams",
       description: "List and manage your teams",
       href: "/account/teams",
-      count: 0,
-      comingSoon: true,
+      count: teams.length,
     },
     {
       title: "Training",
