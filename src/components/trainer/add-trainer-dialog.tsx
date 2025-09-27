@@ -23,6 +23,16 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { createTrainer } from "@/actions/trainer";
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 type AddTrainerDialogProps = {
   variant?: "default" | "outline";
@@ -53,8 +63,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
     accolades: [] as string[],
     certificates: [] as string[],
     sports: ["soccer"],
-    isPublic: true,
-    isActive: true,
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -83,8 +91,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
         accolades: formData.accolades.length > 0 ? formData.accolades : undefined,
         certificates: formData.certificates.length > 0 ? formData.certificates : undefined,
         sports: formData.sports,
-        isPublic: formData.isPublic,
-        isActive: formData.isActive,
       });
       setOpen(false);
       // Reset form
@@ -111,8 +117,6 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
         accolades: [],
         certificates: [],
         sports: ["soccer"],
-        isPublic: true,
-        isActive: true,
       });
     } catch (error) {
       console.error("Failed to create trainer:", error);
@@ -128,6 +132,34 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
       [field]: checked
         ? [...(prev[field as keyof typeof prev] as string[]), value]
         : (prev[field as keyof typeof prev] as string[]).filter(item => item !== value)
+    }));
+  };
+
+  const handleReset = () => {
+    const currentName = formData.name;
+    setFormData(prev => ({
+      ...prev,
+      name: currentName,
+      description: "",
+      logoUrl: "",
+      primaryAddress: "",
+      contactEmail: "",
+      contactPhone: "",
+      website: "",
+      trainerType: "independent",
+      trainingLocation: "outdoor",
+      trainingType: "individual",
+      willingToTravel: false,
+      daysOfWeek: [],
+      timeSlots: [],
+      ageGroups: [],
+      genderServed: "",
+      individualPriceMin: "",
+      individualPriceMax: "",
+      groupPriceMin: "",
+      groupPriceMax: "",
+      accolades: [],
+      certificates: [],
     }));
   };
 
@@ -329,7 +361,7 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
             </div>
 
             {/* Pricing */}
-            <div className="grid grid-cols-2 gap-4">
+            {(formData.trainingType === "individual" || formData.trainingType === "both") && (
               <div className="space-y-2">
                 <Label>Individual Training Price Range (per hour)</Label>
                 <div className="grid grid-cols-2 gap-2">
@@ -345,7 +377,9 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
                   />
                 </div>
               </div>
+            )}
 
+            {(formData.trainingType === "group" || formData.trainingType === "both") && (
               <div className="space-y-2">
                 <Label>Group Training Price Range (per hour)</Label>
                 <div className="grid grid-cols-2 gap-2">
@@ -361,12 +395,39 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
                   />
                 </div>
               </div>
-            </div>
+            )}
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
+            <div className="flex gap-2">
+              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger
+                  render={
+                    <Button type="button" variant="destructive">
+                      Reset
+                    </Button>
+                  }
+                />
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Reset Form</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Are you sure you want to reset all fields except the name?
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogClose
+                      render={<Button variant="outline">Cancel</Button>}
+                    />
+                    <AlertDialogClose
+                      render={<Button variant="destructive" onClick={handleReset}>Reset</Button>}
+                    />
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
             <Button type="submit">Add Trainer</Button>
           </DialogFooter>
         </form>

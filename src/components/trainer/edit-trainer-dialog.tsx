@@ -24,6 +24,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { updateTrainer } from "@/actions/trainer";
 import { TrainerType } from "@/db/schema";
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 type EditTrainerDialogProps = {
   trainer: TrainerType;
@@ -136,6 +146,35 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
         ? [...(prev[field as keyof typeof prev] as string[]), value]
         : (prev[field as keyof typeof prev] as string[]).filter(item => item !== value)
     }));
+  };
+
+  const handleReset = () => {
+    setFormData({
+      name: props.trainer.name,
+      description: props.trainer.description || "",
+      logoUrl: props.trainer.logoUrl || "",
+      primaryAddress: props.trainer.primaryAddress || "",
+      contactEmail: props.trainer.contactEmail || "",
+      contactPhone: props.trainer.contactPhone || "",
+      website: props.trainer.website || "",
+      trainerType: props.trainer.trainerType,
+      trainingLocation: props.trainer.trainingLocation,
+      trainingType: props.trainer.trainingType,
+      willingToTravel: props.trainer.willingToTravel || false,
+      daysOfWeek: props.trainer.daysOfWeek || [],
+      timeSlots: props.trainer.timeSlots || [],
+      ageGroups: props.trainer.ageGroups || [],
+      genderServed: props.trainer.genderServed || "",
+      individualPriceMin: props.trainer.individualPriceMin ? (props.trainer.individualPriceMin / 100).toString() : "",
+      individualPriceMax: props.trainer.individualPriceMax ? (props.trainer.individualPriceMax / 100).toString() : "",
+      groupPriceMin: props.trainer.groupPriceMin ? (props.trainer.groupPriceMin / 100).toString() : "",
+      groupPriceMax: props.trainer.groupPriceMax ? (props.trainer.groupPriceMax / 100).toString() : "",
+      accolades: props.trainer.accolades || [],
+      certificates: props.trainer.certificates || [],
+      sports: props.trainer.sports,
+      isPublic: props.trainer.isPublic,
+      isActive: props.trainer.isActive,
+    });
   };
 
   return (
@@ -386,9 +425,36 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
             </div>
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
+            <div className="flex gap-2">
+              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <AlertDialog>
+                <AlertDialogTrigger
+                  render={
+                    <Button type="button" variant="destructive">
+                      Reset
+                    </Button>
+                  }
+                />
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Reset Form</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      Are you sure you want to reset all changes? This will restore the original values.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogClose
+                      render={<Button variant="outline">Cancel</Button>}
+                    />
+                    <AlertDialogClose
+                      render={<Button variant="destructive" onClick={handleReset}>Reset</Button>}
+                    />
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            </div>
             <Button type="submit">Update Trainer</Button>
           </DialogFooter>
         </form>
