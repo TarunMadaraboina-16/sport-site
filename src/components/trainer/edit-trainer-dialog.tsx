@@ -170,8 +170,8 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
       accolades: props.trainer.accolades || [],
       certificates: props.trainer.certificates || [],
       sports: props.trainer.sports,
-      isPublic: props.trainer.isPublic,
-      isActive: props.trainer.isActive,
+      isPublic: props.trainer.isPublic || true,
+      isActive: props.trainer.isActive || true,
     });
   };
 
