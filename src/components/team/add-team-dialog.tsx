@@ -44,7 +44,6 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
     seasonType: "",
     seasonStart: "",
     seasonEnd: "",
-    maxPlayers: "20",
     registrationFee: "",
     contactEmail: "",
     contactPhone: "",
@@ -69,7 +68,6 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
         seasonType: formData.seasonType as "full_season" | "select_team" || undefined,
         seasonStart: formData.seasonStart || undefined,
         seasonEnd: formData.seasonEnd || undefined,
-        maxPlayers: parseInt(formData.maxPlayers) || undefined,
         registrationFee: formData.registrationFee ? parseInt(formData.registrationFee) * 100 : undefined, // Convert to cents
         contactEmail: formData.contactEmail || undefined,
         contactPhone: formData.contactPhone || undefined,
@@ -92,7 +90,6 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
         seasonType: "",
         seasonStart: "",
         seasonEnd: "",
-        maxPlayers: "20",
         registrationFee: "",
         contactEmail: "",
         contactPhone: "",
