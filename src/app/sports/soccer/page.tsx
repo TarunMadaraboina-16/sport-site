@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { PageLayout } from "@/components/layout/page-layout";
 import Link from "next/link";
 
 export default function SoccerPage() {
@@ -21,34 +21,25 @@ export default function SoccerPage() {
       description: "Competitive tournaments and cups",
       href: "/sports/soccer/tournaments",
       items: ["Local tournaments", "Seasonal cups", "Championship events", "Register tournament"]
+    },
+    {
+      title: "Trainers",
+      description: "Find qualified soccer trainers",
+      href: "/sports/soccer/trainers",
+      items: ["Individual training", "Group sessions", "All skill levels", "Local instructors"]
     }
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 lg:px-8 py-8">
-      <Breadcrumb className="mb-6">
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbLink href="/sports">Sports</BreadcrumbLink>
-          </BreadcrumbItem>
-          <BreadcrumbSeparator />
-          <BreadcrumbItem>
-            <BreadcrumbPage>Soccer</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold mb-2">Soccer</h1>
-        <p className="text-lg text-muted-foreground">
-          Everything about the beautiful game
-        </p>
-      </div>
-
+    <PageLayout
+      title="Soccer"
+      description="Everything about the beautiful game"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Sports", href: "/sports" },
+        { label: "Soccer" }
+      ]}
+    >
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {sections.map((section) => (
           <Link key={section.href} href={section.href}>
@@ -68,7 +59,6 @@ export default function SoccerPage() {
           </Link>
         ))}
       </div>
-
-    </div>
+    </PageLayout>
   );
 }

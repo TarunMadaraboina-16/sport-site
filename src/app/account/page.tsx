@@ -1,7 +1,9 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { PageLayout } from "@/components/layout/page-layout";
 import { getMe } from "@/actions/user";
 import { getPlayers } from "@/actions/player";
 import { getTeams } from "@/actions/team";
+import { getTrainers } from "@/actions/trainer";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
@@ -14,6 +16,7 @@ export default async function AccountPage() {
 
   const players = await getPlayers();
   const teams = await getTeams();
+  const trainers = await getTrainers();
 
   const managementCards = [
     {
@@ -29,11 +32,10 @@ export default async function AccountPage() {
       count: teams.length,
     },
     {
-      title: "Training",
-      description: "Manage training sessions",
-      href: "/account/training",
-      count: 0,
-      comingSoon: true,
+      title: "Trainers",
+      description: "Manage your trainer profiles",
+      href: "/account/trainers",
+      count: trainers.length,
     },
     {
       title: "Camps",
@@ -52,61 +54,61 @@ export default async function AccountPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 lg:px-8 py-8">
-      <div className="mb-8">
-        <h1 className="text-4xl font-bold mb-2">Account Dashboard</h1>
-        <p className="text-lg text-muted-foreground">
-          Manage your sports activities and listings
-        </p>
-      </div>
-
+    <PageLayout
+      title="Account Dashboard"
+      description="Manage your sports activities and listings"
+      breadcrumbs={[
+        { label: "Home", href: "/" },
+        { label: "Account" }
+      ]}
+    >
       <div className="grid gap-6 md:grid-cols-2 mb-12">
-        <Card>
-          <CardHeader className="py-4">
-            <CardTitle>Profile Information</CardTitle>
+        <Card className="flex flex-col">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg">Profile Information</CardTitle>
             <CardDescription>Your personal details</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 py-4">
-            <div>
-              <label className="text-sm font-medium">Name</label>
-              <p className="text-muted-foreground">{me.name}</p>
+          <CardContent className="flex-1 space-y-3 pt-2">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium text-muted-foreground">Name</span>
+              <span>{me.name}</span>
             </div>
-            <div>
-              <label className="text-sm font-medium">Email</label>
-              <p className="text-muted-foreground">{me.email}</p>
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium text-muted-foreground">Email</span>
+              <span>{me.email}</span>
             </div>
-            <div>
-              <label className="text-sm font-medium">Username</label>
-              <p className="text-muted-foreground">{me.username || "Not set"}</p>
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium text-muted-foreground">Username</span>
+              <span>{me.username || "Not set"}</span>
             </div>
-            <div>
-              <label className="text-sm font-medium">Gender</label>
-              <p className="text-muted-foreground capitalize">{me.gender}</p>
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium text-muted-foreground">Gender</span>
+              <span className="capitalize">{me.gender}</span>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="py-4">
-            <CardTitle>Account Details</CardTitle>
+        <Card className="flex flex-col">
+          <CardHeader className="pb-2">
+            <CardTitle className="text-lg">Account Details</CardTitle>
             <CardDescription>Account status and role</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 py-4">
-            <div>
-              <label className="text-sm font-medium">Role</label>
-              <p className="text-muted-foreground capitalize">{me.role}</p>
+          <CardContent className="flex-1 space-y-3 pt-2">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium text-muted-foreground">Role</span>
+              <span className="capitalize">{me.role}</span>
             </div>
-            <div>
-              <label className="text-sm font-medium">Email Verified</label>
-              <p className="text-muted-foreground">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium text-muted-foreground">Email Verified</span>
+              <span>
                 {me.emailVerified ? "Yes" : "No"}
-              </p>
+              </span>
             </div>
-            <div>
-              <label className="text-sm font-medium">Member Since</label>
-              <p className="text-muted-foreground">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium text-muted-foreground">Member Since</span>
+              <span>
                 {new Date(me.createdAt).toLocaleDateString()}
-              </p>
+              </span>
             </div>
           </CardContent>
         </Card>
@@ -139,6 +141,6 @@ export default async function AccountPage() {
           </Card>
         ))}
       </div>
-    </div>
+    </PageLayout>
   );
 }
