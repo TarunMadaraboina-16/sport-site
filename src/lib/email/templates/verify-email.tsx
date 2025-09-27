@@ -9,6 +9,8 @@ import {
   Preview,
   Section,
   Text,
+  Hr,
+  Tailwind,
 } from "@react-email/components";
 
 type VerifyEmailProps = {
@@ -20,121 +22,75 @@ export const VerifyEmailTemplate = (props: VerifyEmailProps) => {
   const { name = "there", verificationUrl } = props;
 
   return (
-    <Html>
-      <Head />
-      <Preview>Verify your email address for Sports Site</Preview>
-      <Body style={main}>
-        <Container style={container}>
-          <Section style={logoContainer}>
-            <Heading style={logo}>Sports Site</Heading>
-          </Section>
+    <Html lang="en">
+      <Tailwind>
+        <Head />
+        <Preview>Verify your email address for Sports Site</Preview>
+        <Body className="bg-gray-50 font-sans py-10">
+          <Container className="max-w-[600px] mx-auto">
+            <div className="bg-white border border-gray-200 rounded-lg p-8">
+              <div className="mb-8">
+                <Heading className="text-2xl font-bold text-gray-900 m-0">
+                  Sports Site
+                </Heading>
+                <Text className="text-gray-600 text-lg mt-2">
+                  Connect with teams, players, and trainers
+                </Text>
+              </div>
 
-          <Heading style={h1}>Verify your email address</Heading>
+              <Heading className="text-gray-900 text-xl font-semibold mb-6">
+                Verify your email address
+              </Heading>
 
-          <Text style={text}>
-            Hi {name},
-          </Text>
+              <Text className="text-gray-900 text-base mb-4">
+                Hi {name},
+              </Text>
 
-          <Text style={text}>
-            Thanks for signing up for Sports Site! We need to verify your email address to complete your account setup.
-          </Text>
+              <Text className="text-gray-700 text-base mb-6">
+                Thanks for signing up for Sports Site! We need to verify your email address to complete your account setup and start connecting you with the soccer community.
+              </Text>
 
-          <Section style={buttonContainer}>
-            <Button style={button} href={verificationUrl}>
-              Verify Email Address
-            </Button>
-          </Section>
+              <Section className="mb-8">
+                <Button
+                  href={verificationUrl}
+                  className="bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-8 rounded-lg text-base no-underline inline-block"
+                >
+                  Verify Email Address
+                </Button>
+              </Section>
 
-          <Text style={text}>
-            Or copy and paste this URL into your browser:
-          </Text>
+              <Text className="text-gray-700 text-base mb-4">
+                Or copy and paste this URL into your browser:
+              </Text>
 
-          <Link href={verificationUrl} style={link}>
-            {verificationUrl}
-          </Link>
+              <div className="bg-gray-50 border border-gray-200 rounded-md p-3 mb-6">
+                <Link href={verificationUrl} className="text-green-600 text-sm break-all">
+                  {verificationUrl}
+                </Link>
+              </div>
 
-          <Text style={footer}>
-            If you didn&apos;t create an account with Sports Site, you can safely ignore this email.
-          </Text>
-        </Container>
-      </Body>
+              <Text className="text-gray-700 text-base mb-8">
+                If you didn&apos;t create an account with Sports Site, you can safely ignore this email.
+              </Text>
+
+              <Hr className="border-gray-200 my-6" />
+
+              <Text className="text-gray-900 text-lg font-medium mb-4">
+                Start your soccer journey
+              </Text>
+
+              <Text className="text-gray-600 text-sm mb-4">
+                You are receiving this email because you have an account registered at Sports Site. Once verified, you&apos;ll be able to connect with teams, find trainers, and join the soccer community in your area.
+              </Text>
+
+              <Text className="text-gray-600 text-sm">
+                Sports Site Team
+              </Text>
+            </div>
+          </Container>
+        </Body>
+      </Tailwind>
     </Html>
   );
 };
 
-const main = {
-  backgroundColor: "#f6f9fc",
-  fontFamily: '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Ubuntu,sans-serif',
-};
-
-const container = {
-  backgroundColor: "#ffffff",
-  margin: "0 auto",
-  padding: "20px 0 48px",
-  marginBottom: "64px",
-};
-
-const logoContainer = {
-  padding: "32px 20px",
-  textAlign: "center" as const,
-};
-
-const logo = {
-  color: "#1f2937",
-  fontSize: "24px",
-  fontWeight: "bold",
-  margin: "0",
-};
-
-const h1 = {
-  color: "#1f2937",
-  fontSize: "24px",
-  fontWeight: "normal",
-  textAlign: "center" as const,
-  margin: "30px 0",
-  padding: "0 20px",
-};
-
-const text = {
-  color: "#374151",
-  fontSize: "16px",
-  lineHeight: "24px",
-  textAlign: "left" as const,
-  padding: "0 20px",
-};
-
-const buttonContainer = {
-  textAlign: "center" as const,
-  margin: "32px 0",
-};
-
-const button = {
-  backgroundColor: "#059669",
-  borderRadius: "8px",
-  color: "#ffffff",
-  fontSize: "16px",
-  fontWeight: "bold",
-  textDecoration: "none",
-  textAlign: "center" as const,
-  display: "block",
-  width: "200px",
-  padding: "14px 7px",
-  margin: "0 auto",
-};
-
-const link = {
-  color: "#059669",
-  fontSize: "14px",
-  textDecoration: "underline",
-  padding: "0 20px",
-  wordBreak: "break-all" as const,
-};
-
-const footer = {
-  color: "#6b7280",
-  fontSize: "14px",
-  lineHeight: "20px",
-  textAlign: "left" as const,
-  padding: "0 20px",
-  marginTop: "32px",
-};

@@ -21,20 +21,20 @@ export const Hero = () => {
               <Button
                 size="lg"
                 render={
-                  <Link href="/sports/soccer">
-                    Browse Soccer
-                  </Link>
+                  <Link href="/sports/soccer" />
                 }
-              />
+              >
+                Browse Soccer
+              </Button>
               <Button
                 variant="outline"
                 size="lg"
                 render={
-                  <Link href="#features">
-                    How it works
-                  </Link>
+                  <Link href="#features" />
                 }
-              />
+              >
+                How it works
+              </Button>
             </div>
           </div>
 

@@ -23,6 +23,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { createTrainer } from "@/actions/trainer";
+import { SUPPORTED_AGE_GROUPS } from "@/lib/utils/age-groups";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -112,7 +113,7 @@ export const AddTrainerDialog = (props: AddTrainerDialogProps) => {
   };
 
   const sports = ["Soccer"];
-  const ageGroupOptions = ["U6", "U8", "U10", "U12", "U14", "U16", "U18", "Adult"];
+  const ageGroupOptions = [...SUPPORTED_AGE_GROUPS, "Adult"];
 
   const handleArrayFieldChange = (field: string, value: string, checked: boolean) => {
     setFormData(prev => ({

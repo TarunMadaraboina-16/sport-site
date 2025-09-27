@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { createTeam } from "@/actions/team";
+import { SUPPORTED_AGE_GROUPS } from "@/lib/utils/age-groups";
 
 type AddTeamDialogProps = {
   variant?: "default" | "outline";
@@ -104,7 +105,7 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
   };
 
   const sports = ["Soccer"];
-  const ageGroups = ["U6", "U8", "U10", "U12", "U14", "U16", "U18"];
+  const ageGroups = SUPPORTED_AGE_GROUPS;
   const skillLevels = ["Beginner", "Intermediate", "Advanced", "All Levels"];
 
   return (

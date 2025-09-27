@@ -46,15 +46,13 @@ export const SoccerDirectory = (props: SoccerDirectoryProps) => {
     const updatedFilters = { ...filters, ...newFilters };
     setFilters(updatedFilters);
 
-    console.log("Client sending filters:", updatedFilters);
 
     setLoading(true);
     startTransition(async () => {
       try {
         const newData = await getSoccerData(updatedFilters);
         setData(newData);
-      } catch (error) {
-        console.error("Filter error:", error);
+      } catch {
       } finally {
         setLoading(false);
       }
@@ -62,13 +60,10 @@ export const SoccerDirectory = (props: SoccerDirectoryProps) => {
   };
 
   const handleRefresh = async () => {
-    console.log("Refreshing data...");
-
     // Invalidate server cache with user ID check
     const result = await invalidateSoccerData(props.userId);
 
     if (result.error) {
-      console.log("Refresh on cooldown, remaining:", result.remaining);
       return result;
     }
 
@@ -78,9 +73,6 @@ export const SoccerDirectory = (props: SoccerDirectoryProps) => {
       try {
         const newData = await getSoccerData(filters);
         setData(newData);
-        console.log("Data refreshed successfully");
-      } catch (error) {
-        console.error("Refresh error:", error);
       } finally {
         setLoading(false);
       }

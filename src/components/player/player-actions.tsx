@@ -35,11 +35,11 @@ export const PlayerActions = (props: PlayerActionsProps) => {
   };
 
   return (
-    <div className="flex gap-2 mt-auto">
+    <div className="flex gap-2">
       <EditPlayerDialog player={props.player}>
-        <button className="flex-1 text-sm px-3 py-1 rounded border hover:bg-muted">
+        <Button variant="outline" className="flex-1">
           Edit
-        </button>
+        </Button>
       </EditPlayerDialog>
 
       <AlertDialog>
@@ -47,8 +47,8 @@ export const PlayerActions = (props: PlayerActionsProps) => {
           render={
             <Button
               disabled={isDeleting}
-              variant="outline"
-              className="flex-1 text-sm border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground"
+              variant="destructive"
+              className="flex-1"
             >
               {isDeleting ? "Removing..." : "Remove"}
             </Button>
@@ -62,9 +62,9 @@ export const PlayerActions = (props: PlayerActionsProps) => {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="outline">Cancel</Button>} />
-            <Button onClick={handleDelete} variant="destructive">
-              Remove Player
+            <AlertDialogClose render={<Button variant="outline" disabled={isDeleting}>Cancel</Button>} />
+            <Button onClick={handleDelete} variant="destructive" disabled={isDeleting}>
+              {isDeleting ? "Removing..." : "Remove"}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>

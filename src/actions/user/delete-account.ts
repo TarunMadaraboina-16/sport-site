@@ -17,7 +17,7 @@ export async function deleteAccount() {
     });
 
     redirect("/");
-  } catch (error) {
+  } catch {
     throw new Error("Failed to delete account");
   }
 }

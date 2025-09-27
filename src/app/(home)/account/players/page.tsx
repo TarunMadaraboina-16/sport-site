@@ -5,7 +5,7 @@ import { getPlayers } from "@/actions/player";
 import { redirect } from "next/navigation";
 import { AddPlayerDialog } from "@/components/player/add-player-dialog";
 import { PlayerActions } from "@/components/player/player-actions";
-import { AccountEntityCard } from "@/components/ui/account-entity-card";
+import { EntityCard } from "@/components/ui/entity-card";
 
 export default async function PlayersPage() {
   const me = await getMe();
@@ -37,14 +37,23 @@ export default async function PlayersPage() {
         ) : (
           <>
             {players.map((player) => (
-              <AccountEntityCard
+              <EntityCard
                 key={player.id}
                 avatarFallback={player.firstName[0]}
                 title={player.firstName}
-                details={[
-                  { value: `Age ${player.age}` },
-                  { value: player.gender },
-                  ...(player.primarySport ? [{ value: player.primarySport }] : [])
+                subtitle="Soccer Player"
+                layout="account"
+                sections={[
+                  {
+                    title: "Details",
+                    content: (
+                      <div className="space-y-1">
+                        <div>Age: {player.age}</div>
+                        <div>Gender: {player.gender}</div>
+                        {player.primarySport && <div>Sport: {player.primarySport}</div>}
+                      </div>
+                    )
+                  }
                 ]}
                 actions={<PlayerActions player={player} />}
               />
