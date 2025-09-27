@@ -37,6 +37,8 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
     primarySport: "",
   });
 
+  console.log("AddPlayerDialog formData:", formData);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
@@ -122,9 +124,15 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
                 Gender *
               </Label>
               <div className="flex gap-2">
-                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as string, customGender: "" })} required>
+                <Select
+                  value={formData.gender}
+                  onValueChange={(value) => {
+                    console.log("Gender selected:", value);
+                    setFormData({ ...formData, gender: value, customGender: "" });
+                  }}
+                >
                   <SelectTrigger className="w-full">
-                    <SelectValue />
+                    <SelectValue placeholder="Select gender" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Male</SelectItem>
@@ -145,9 +153,15 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
               <Label htmlFor="primarySport">
                 Primary Sport
               </Label>
-              <Select value={formData.primarySport} onValueChange={(value) => setFormData({ ...formData, primarySport: value as string })}>
+              <Select
+                value={formData.primarySport}
+                onValueChange={(value) => {
+                  console.log("Primary sport selected:", value);
+                  setFormData({ ...formData, primarySport: value });
+                }}
+              >
                 <SelectTrigger className="w-full">
-                  <SelectValue />
+                  <SelectValue placeholder="Select primary sport" />
                 </SelectTrigger>
                 <SelectContent>
                   {sports.map((sport) => (

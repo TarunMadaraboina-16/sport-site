@@ -1,17 +1,14 @@
 import Link from "next/link";
 
 const navigation = {
-  platform: [
-    { name: "Create League", href: "/leagues/create" },
-    { name: "Register Team", href: "/teams/register" },
-    { name: "Join as Player", href: "/players/join" },
-    { name: "Browse Leagues", href: "/leagues" },
+  explore: [
+    { name: "Browse Sports", href: "/sports" },
+    { name: "Soccer Directory", href: "/sports/soccer" },
   ],
-  support: [
-    { name: "Help Center", href: "/help" },
-    { name: "Documentation", href: "/docs" },
-    { name: "Contact Us", href: "/contact" },
-    { name: "FAQs", href: "/faqs" },
+  account: [
+    { name: "My Account", href: "/account" },
+    { name: "Sign Up", href: "/signup" },
+    { name: "Sign In", href: "/signin" },
   ],
   legal: [
     { name: "Privacy Policy", href: "/privacy" },
@@ -27,14 +24,14 @@ export const Footer = () => {
           <div className="space-y-8">
             <h3 className="text-2xl font-bold">Sports Site</h3>
             <p className="text-sm leading-6 text-muted-foreground max-w-xs">
-              Create leagues, manage teams, and connect players in your local sports community.
+              Find teams, players, and trainers in your area.
             </p>
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">Platform</h3>
+            <h3 className="text-sm font-semibold">Explore</h3>
             <ul role="list" className="mt-6 space-y-4">
-              {navigation.platform.map((item) => (
+              {navigation.explore.map((item) => (
                 <li key={item.name}>
                   <Link
                     href={item.href}
@@ -48,9 +45,9 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-sm font-semibold">Support</h3>
+            <h3 className="text-sm font-semibold">Account</h3>
             <ul role="list" className="mt-6 space-y-4">
-              {navigation.support.map((item) => (
+              {navigation.account.map((item) => (
                 <li key={item.name}>
                   <Link
                     href={item.href}

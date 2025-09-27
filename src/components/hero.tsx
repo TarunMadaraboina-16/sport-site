@@ -7,11 +7,11 @@ export const Hero = () => {
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-            Find Youth Sports in Pennsylvania
+            Find Youth Sports
           </h1>
 
           <p className="mt-6 text-lg leading-8 text-muted-foreground">
-            Connect your child with local teams, leagues, and tournaments across Pennsylvania.
+            Connect your child with local teams, leagues, and tournaments.
             Discover opportunities for soccer, basketball, tennis, and more in your community.
           </p>
 
@@ -24,9 +24,15 @@ export const Hero = () => {
                 </Link>
               }
             />
-            <Link href="#features" className="text-sm font-semibold leading-6">
-              How it works <span aria-hidden="true">→</span>
-            </Link>
+            <Button
+              variant="outline"
+              size="lg"
+              render={
+                <Link href="#features">
+                  How it works
+                </Link>
+              }
+            />
           </div>
         </div>
       </div>
@@ -43,7 +49,7 @@ export const HeroFeatures = () => {
     },
     {
       title: "Discover Leagues",
-      description: "Connect with organized leagues across Pennsylvania. From recreational to competitive play.",
+      description: "Connect with organized leagues in your area. From recreational to competitive play.",
     },
     {
       title: "Join Tournaments",
@@ -59,7 +65,7 @@ export const HeroFeatures = () => {
             How it works
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Helping Pennsylvania families find the perfect sports opportunities for their children.
+            Helping families find the perfect sports opportunities for their children.
           </p>
         </div>
 

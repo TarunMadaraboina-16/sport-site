@@ -39,6 +39,8 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
     primarySport: "",
   });
 
+  console.log("EditPlayerDialog formData:", formData);
+
   useEffect(() => {
     if (open) {
       setFormData({
@@ -124,9 +126,15 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
                 Gender *
               </Label>
               <div className="flex gap-2">
-                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as string, customGender: "" })} required>
+                <Select
+                  value={formData.gender}
+                  onValueChange={(value) => {
+                    console.log("Gender selected:", value);
+                    setFormData({ ...formData, gender: value, customGender: "" });
+                  }}
+                >
                   <SelectTrigger className="w-full">
-                    <SelectValue />
+                    <SelectValue placeholder="Select gender" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="male">Male</SelectItem>
@@ -147,9 +155,15 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
               <Label htmlFor="primarySport">
                 Primary Sport
               </Label>
-              <Select value={formData.primarySport} onValueChange={(value) => setFormData({ ...formData, primarySport: value as string })}>
+              <Select
+                value={formData.primarySport}
+                onValueChange={(value) => {
+                  console.log("Primary sport selected:", value);
+                  setFormData({ ...formData, primarySport: value });
+                }}
+              >
                 <SelectTrigger className="w-full">
-                  <SelectValue />
+                  <SelectValue placeholder="Select primary sport" />
                 </SelectTrigger>
                 <SelectContent>
                   {sports.map((sport) => (

@@ -118,14 +118,14 @@ export const SoccerDirectory = ({
               {(filters.category === "all" || filters.category === "teams") && (
                 <div className="space-y-2">
                   <Label>Age Group</Label>
-                  <Select value={filters.ageGroup || ""} onValueChange={(value) => updateFilters({ ageGroup: value as string })}>
+                  <Select value={filters.ageGroup || "any"} onValueChange={(value) => updateFilters({ ageGroup: value === "any" ? "" : value as string })}>
                     <SelectTrigger>
                       <SelectValue>
                         {filters.ageGroup || "Any age group"}
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Any age group</SelectItem>
+                      <SelectItem value="any">Any age group</SelectItem>
                       {initialFilterOptions.ageGroups.map((age) => (
                         <SelectItem key={age} value={age}>{age}</SelectItem>
                       ))}
@@ -138,14 +138,14 @@ export const SoccerDirectory = ({
               {(filters.category === "all" || filters.category === "teams") && (
                 <div className="space-y-2">
                   <Label>Skill Level</Label>
-                  <Select value={filters.skillLevel || ""} onValueChange={(value) => updateFilters({ skillLevel: value as string })}>
+                  <Select value={filters.skillLevel || "any"} onValueChange={(value) => updateFilters({ skillLevel: value === "any" ? "" : value as string })}>
                     <SelectTrigger>
                       <SelectValue>
                         {filters.skillLevel || "Any skill level"}
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Any skill level</SelectItem>
+                      <SelectItem value="any">Any skill level</SelectItem>
                       {initialFilterOptions.skillLevels.map((skill) => (
                         <SelectItem key={skill} value={skill}>{skill}</SelectItem>
                       ))}
@@ -157,14 +157,14 @@ export const SoccerDirectory = ({
               {/* Gender Filter */}
               <div className="space-y-2">
                 <Label>Gender</Label>
-                <Select value={filters.gender || ""} onValueChange={(value) => updateFilters({ gender: value as string })}>
+                <Select value={filters.gender || "any"} onValueChange={(value) => updateFilters({ gender: value === "any" ? "" : value as string })}>
                   <SelectTrigger>
                     <SelectValue>
                       {filters.gender || "Any gender"}
                     </SelectValue>
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="">Any gender</SelectItem>
+                    <SelectItem value="any">Any gender</SelectItem>
                     {initialFilterOptions.genders.map((gender) => (
                       <SelectItem key={gender} value={gender}>{gender}</SelectItem>
                     ))}
@@ -176,14 +176,14 @@ export const SoccerDirectory = ({
               {(filters.category === "all" || filters.category === "trainers") && (
                 <div className="space-y-2">
                   <Label>Training Type</Label>
-                  <Select value={filters.trainingType || ""} onValueChange={(value) => updateFilters({ trainingType: value as string })}>
+                  <Select value={filters.trainingType || "any"} onValueChange={(value) => updateFilters({ trainingType: value === "any" ? "" : value as string })}>
                     <SelectTrigger>
                       <SelectValue>
                         {filters.trainingType || "Any type"}
                       </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Any type</SelectItem>
+                      <SelectItem value="any">Any type</SelectItem>
                       {initialFilterOptions.trainingTypes.map((type) => (
                         <SelectItem key={type} value={type}>{type}</SelectItem>
                       ))}
