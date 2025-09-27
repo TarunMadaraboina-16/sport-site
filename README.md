@@ -1,75 +1,51 @@
-# Next.js 15 Starter Template
-
-A powerful starter template for Next.js 15 projects, featuring:
-
-- **Better Auth**: Seamless and secure authentication.
-- **Drizzle ORM**: Elegant and type-safe database management.
-- **Supabase**: Robust backend services for your application.
-
-## Features
-
-- Pre-configured authentication with Better Auth.
-- Integrated Drizzle ORM for easy database interactions.
-- Ready-to-use Supabase setup.
-- Scalable and modern tech stack.
+# Sport Site
+Sports team and player management platform.
 
 ## Getting Started
 
-Follow these steps to set up the project:
+1. Clone and configure:
+   ```bash
+   git clone https://github.com/levelupsports/sports-site.git
+   cd sport-site
+   cp .env.example .env
+   ```
 
-### 1\. Clone the Repository
+2. Add your database URL to `.env`:
+   ```bash
+   DATABASE_URL=your-database-url-here
+   ```
 
-```
-git clone https://github.com/JabirDev/nextjs-better-auth.git
-cd nextjs-better-auth
-```
+3. Start development server:
+   ```bash
+   # Install dependencies
+   bun install
 
-### 2\. Install Dependencies
+   # Push database schema
+   bun run db:push
 
-Make sure you have Node.js installed, then run:
+   # Start development
+   bun run dev
+   ```
 
-```
-bun install
-```
+## Tech Stack
 
-### 3\. Configure Environment Variables
+- Next.js 15 with App Router
+- TypeScript
+- Drizzle ORM with PostgreSQL
+- Better Auth for authentication
+- Tailwind CSS
+- Base UI components
 
-Copy the env.example file to create your .env file:
+## Scripts
 
-```
-cp env.example .env
-```
-
-Edit the `.env` file with your project's specific configurations:
-
-- Add your Supabase keys and URLs.
-- Configure any required authentication secrets.
-
-### 4\. Setup Drizzle ORM
-
-Generate your Drizzle schema and push into your database:
-
-```
-bun db:push
-```
-
-### 5\. Start the Development Server
-
-Run the development server:
-
-```
-bun dev
+```bash
+bun run dev          # Start development server
+bun run build        # Create production build
+bun run lint         # Run ESLint
+bun run db:push      # Push database schema
+bun run db:studio    # Open Drizzle Studio
 ```
 
-Your application will be available at [http://localhost:3000](http://localhost:3000).
+## License
 
-## Contributing
-
-Contributions are welcome! Feel free to:
-
-- Open issues for bugs or feature requests.
-- Submit pull requests to improve the project.
-
-### License
-
-This project is licensed under the MIT License.
+All rights reserved.
