@@ -7,6 +7,8 @@ import { getTrainers } from "@/actions/trainer";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { VerifyEmailButton } from "@/components/auth/verify-email-button";
+import { DeleteAccountDialog } from "@/components/account/delete-account-dialog";
+import { Button } from "@/components/ui/button";
 
 export default async function AccountPage() {
   const me = await getMe();
@@ -63,13 +65,13 @@ export default async function AccountPage() {
         { label: "Account" }
       ]}
     >
-      <div className="grid gap-6 md:grid-cols-2 mb-6">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card className="flex flex-col">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg">Profile Information</CardTitle>
+          <CardHeader>
+            <CardTitle>Profile Information</CardTitle>
             <CardDescription>Your personal details</CardDescription>
           </CardHeader>
-          <CardContent className="flex-1 space-y-3 pt-2">
+          <CardContent className="flex-1 space-y-2">
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium text-muted-foreground">Name</span>
               <span>{me.name}</span>
@@ -81,12 +83,12 @@ export default async function AccountPage() {
           </CardContent>
         </Card>
 
-        <Card className="flex flex-col">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-lg">Account Details</CardTitle>
+        <Card>
+          <CardHeader>
+            <CardTitle>Account Details</CardTitle>
             <CardDescription>Account status and role</CardDescription>
           </CardHeader>
-          <CardContent className="flex-1 space-y-3 pt-2">
+          <CardContent className="flex-1 space-y-2">
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium text-muted-foreground">Role</span>
               <span className="capitalize">{me.role}</span>
@@ -108,30 +110,34 @@ export default async function AccountPage() {
             </div>
           </CardContent>
         </Card>
-      </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <Card className="flex flex-col border-destructive/20">
+          <CardHeader>
+            <CardTitle className="text-destructive">Danger Zone</CardTitle>
+            <CardDescription>Permanently delete your account and its data.</CardDescription>
+          </CardHeader>
+          <CardContent className="flex-1 flex flex-col justify-end">
+            <DeleteAccountDialog />
+          </CardContent>
+        </Card>
         {managementCards.map((card) => (
           <Card key={card.title} className={`flex flex-col ${card.comingSoon ? "opacity-60" : ""}`}>
-            <CardHeader className="pb-2">
+            <CardHeader>
               <CardTitle className="flex items-center justify-between">
                 {card.title}
-                <span className="text-2xl font-bold text-primary">{card.count}</span>
+                <span className="text-xl font-bold text-primary">{card.count}</span>
               </CardTitle>
               <CardDescription>{card.description}</CardDescription>
             </CardHeader>
-            <CardContent className="flex-1 flex flex-col justify-end pt-2">
+            <CardContent className="flex-1 flex flex-col justify-end">
               {card.comingSoon ? (
-                <div className="text-center py-2">
-                  <span className="text-sm text-muted-foreground font-medium">COMING SOON</span>
-                </div>
+                <Button variant="secondary" disabled>
+                  Coming Soon
+                </Button>
               ) : (
-                <Link
-                  href={card.href}
-                  className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full"
-                >
+                <Button render={<Link href={card.href} />}>
                   Manage {card.title}
-                </Link>
+                </Button>
               )}
             </CardContent>
           </Card>
