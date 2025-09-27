@@ -35,15 +35,6 @@ export async function createPlayer(data: CreatePlayerData) {
     ? data.customGender
     : data.gender;
 
-  console.log("Creating player:", {
-    parentId: session.user.id,
-    firstName: data.firstName,
-    lastName: data.lastName || null,
-    age: data.age,
-    gender: finalGender,
-    primarySport: data.primarySport || null,
-  });
-
   await db.insert(player).values({
     parentId: session.user.id,
     firstName: data.firstName,
@@ -62,8 +53,6 @@ export async function deletePlayer(playerId: string) {
   if (!session) {
     return;
   }
-
-  console.log("Deleting player:", playerId, "for user:", session.user.id);
 
   await db.delete(player).where(
     and(
@@ -95,8 +84,6 @@ export async function updatePlayer(data: UpdatePlayerData) {
   const finalGender = data.gender === "other" && data.customGender
     ? data.customGender
     : data.gender;
-
-  console.log("Updating player:", data.playerId, "for user:", session.user.id);
 
   await db.update(player)
     .set({

@@ -5,15 +5,10 @@ import { trainer, TrainerType } from "@/db/schema";
 import { auth } from "@/lib/auth/server";
 import { eq, and } from "drizzle-orm";
 import { headers } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function getTrainers(): Promise<TrainerType[]> {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) {
-    return [];
-  }
-
-  return await db.select().from(trainer).where(eq(trainer.managerId, session.user.id));
+  return await db.select().from(trainer);
 }
 
 type CreateTrainerData = {
@@ -39,8 +34,6 @@ type CreateTrainerData = {
   accolades?: string[];
   certificates?: string[];
   sports: string[];
-  isPublic?: boolean;
-  isActive?: boolean;
 };
 
 export async function createTrainer(data: CreateTrainerData) {
@@ -49,13 +42,7 @@ export async function createTrainer(data: CreateTrainerData) {
     return;
   }
 
-  console.log("Creating trainer:", {
-    managerId: session.user.id,
-    ...data,
-  });
-
   await db.insert(trainer).values({
-    managerId: session.user.id,
     name: data.name,
     description: data.description || null,
     logoUrl: data.logoUrl || null,
@@ -78,12 +65,14 @@ export async function createTrainer(data: CreateTrainerData) {
     accolades: data.accolades || null,
     certificates: data.certificates || null,
     sports: data.sports,
-    isPublic: data.isPublic !== undefined ? data.isPublic : true,
-    isActive: data.isActive !== undefined ? data.isActive : true,
+    isPublic: true,
+    isActive: true,
   });
 
   revalidatePath("/account/trainers");
   revalidatePath("/account");
+  revalidateTag("soccer-data");
+  revalidateTag("trainers");
 }
 
 export async function deleteTrainer(trainerId: string) {
@@ -92,17 +81,12 @@ export async function deleteTrainer(trainerId: string) {
     return;
   }
 
-  console.log("Deleting trainer:", trainerId, "for user:", session.user.id);
-
-  await db.delete(trainer).where(
-    and(
-      eq(trainer.id, trainerId),
-      eq(trainer.managerId, session.user.id)
-    )
-  );
+  await db.delete(trainer).where(eq(trainer.id, trainerId));
 
   revalidatePath("/account/trainers");
   revalidatePath("/account");
+  revalidateTag("soccer-data");
+  revalidateTag("trainers");
 }
 
 type UpdateTrainerData = CreateTrainerData & {
@@ -114,8 +98,6 @@ export async function updateTrainer(data: UpdateTrainerData) {
   if (!session) {
     return;
   }
-
-  console.log("Updating trainer:", data.trainerId, "for user:", session.user.id);
 
   await db.update(trainer)
     .set({
@@ -141,19 +123,16 @@ export async function updateTrainer(data: UpdateTrainerData) {
       accolades: data.accolades || null,
       certificates: data.certificates || null,
       sports: data.sports,
-      isPublic: data.isPublic !== undefined ? data.isPublic : true,
-      isActive: data.isActive !== undefined ? data.isActive : true,
+      isPublic: true,
+      isActive: true,
       updatedAt: new Date(),
     })
-    .where(
-      and(
-        eq(trainer.id, data.trainerId),
-        eq(trainer.managerId, session.user.id)
-      )
-    );
+    .where(eq(trainer.id, data.trainerId));
 
   revalidatePath("/account/trainers");
   revalidatePath("/account");
+  revalidateTag("soccer-data");
+  revalidateTag("trainers");
 }
 
 export async function getPublicTrainers(sport?: string): Promise<TrainerType[]> {

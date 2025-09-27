@@ -5,15 +5,10 @@ import { team, TeamType } from "@/db/schema";
 import { auth } from "@/lib/auth/server";
 import { eq, and } from "drizzle-orm";
 import { headers } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function getTeams(): Promise<TeamType[]> {
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) {
-    return [];
-  }
-
-  return await db.select().from(team).where(eq(team.managerId, session.user.id));
+  return await db.select().from(team);
 }
 
 type CreateTeamData = {
@@ -47,13 +42,7 @@ export async function createTeam(data: CreateTeamData) {
     return;
   }
 
-  console.log("Creating team:", {
-    managerId: session.user.id,
-    ...data,
-  });
-
   await db.insert(team).values({
-    managerId: session.user.id,
     name: data.name,
     description: data.description || null,
     sport: data.sport,
@@ -80,6 +69,8 @@ export async function createTeam(data: CreateTeamData) {
 
   revalidatePath("/account/teams");
   revalidatePath("/account");
+  revalidateTag("soccer-data");
+  revalidateTag("teams");
 }
 
 export async function deleteTeam(teamId: string) {
@@ -88,17 +79,12 @@ export async function deleteTeam(teamId: string) {
     return;
   }
 
-  console.log("Deleting team:", teamId, "for user:", session.user.id);
-
-  await db.delete(team).where(
-    and(
-      eq(team.id, teamId),
-      eq(team.managerId, session.user.id)
-    )
-  );
+  await db.delete(team).where(eq(team.id, teamId));
 
   revalidatePath("/account/teams");
   revalidatePath("/account");
+  revalidateTag("soccer-data");
+  revalidateTag("teams");
 }
 
 type UpdateTeamData = CreateTeamData & {
@@ -110,8 +96,6 @@ export async function updateTeam(data: UpdateTeamData) {
   if (!session) {
     return;
   }
-
-  console.log("Updating team:", data.teamId, "for user:", session.user.id);
 
   await db.update(team)
     .set({
@@ -139,13 +123,10 @@ export async function updateTeam(data: UpdateTeamData) {
       requirements: data.requirements || null,
       updatedAt: new Date(),
     })
-    .where(
-      and(
-        eq(team.id, data.teamId),
-        eq(team.managerId, session.user.id)
-      )
-    );
+    .where(eq(team.id, data.teamId));
 
   revalidatePath("/account/teams");
   revalidatePath("/account");
+  revalidateTag("soccer-data");
+  revalidateTag("teams");
 }
