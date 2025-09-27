@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 export const Hero = () => {
   return (
@@ -17,12 +16,14 @@ export const Hero = () => {
           </p>
 
           <div className="mt-10 flex items-center justify-center gap-x-6">
-            <Link
-              href="#sports"
-              className={cn(buttonVariants({ variant: "default", size: "lg" }))}
-            >
-              Browse Sports
-            </Link>
+            <Button
+              size="lg"
+              render={
+                <Link href="#sports">
+                  Browse Sports
+                </Link>
+              }
+            />
             <Link href="#features" className="text-sm font-semibold leading-6">
               How it works <span aria-hidden="true">→</span>
             </Link>
