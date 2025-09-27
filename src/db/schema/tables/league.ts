@@ -6,7 +6,7 @@ export const league = pgTable("league", {
   name: text("name").notNull(),
   description: text("description"),
   sport: text("sport").notNull().default("soccer"),
-  ownerId: uuid("owner_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  ownerId: text("owner_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   location: text("location"),
   ageGroup: text("age_group"), // e.g., "U12", "Adult", "All Ages"
   skillLevel: text("skill_level"), // e.g., "Beginner", "Intermediate", "Advanced"

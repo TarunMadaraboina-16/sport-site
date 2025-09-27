@@ -7,7 +7,7 @@ export const team = pgTable("team", {
   name: text("name").notNull(),
   description: text("description"),
   sport: text("sport").notNull().default("soccer"),
-  managerId: uuid("manager_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  managerId: text("manager_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   leagueId: uuid("league_id").references(() => league.id, { onDelete: "set null" }),
   location: text("location"),
   ageGroup: text("age_group"), // e.g., "U12", "Adult", "All Ages"
