@@ -63,7 +63,6 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
     }
   };
 
-  const grades = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
   const sports = ["Soccer"];
 
   return (
@@ -116,23 +115,6 @@ export const AddPlayerDialog = (props: AddPlayerDialogProps) => {
                 onChange={(e) => setFormData({ ...formData, age: e.target.value })}
                 required
               />
-            </div>
-            <div className="grid items-center gap-2">
-              <Label htmlFor="grade">
-                Grade
-              </Label>
-              <Select value={formData.grade} onValueChange={(value) => setFormData({ ...formData, grade: value })}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select grade" />
-                </SelectTrigger>
-                <SelectContent>
-                  {grades.map((grade) => (
-                    <SelectItem key={grade} value={grade}>
-                      {grade === "K" ? "Kindergarten" : `Grade ${grade}`}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
             </div>
             <div className="grid items-center gap-2">
               <Label htmlFor="gender">
