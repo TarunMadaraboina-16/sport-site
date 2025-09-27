@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMe } from "@/actions/user";
+import { getPlayers } from "@/actions/player";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 
@@ -10,12 +11,14 @@ export default async function AccountPage() {
     redirect("/signin");
   }
 
+  const players = await getPlayers();
+
   const managementCards = [
     {
       title: "Players",
       description: "Manage your children/players",
       href: "/account/players",
-      count: 0, // TODO: Get actual count from database
+      count: players.length,
     },
     {
       title: "Teams",
@@ -56,41 +59,13 @@ export default async function AccountPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-12">
-        {managementCards.map((card) => (
-          <Card key={card.title} className={card.comingSoon ? "opacity-60" : ""}>
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                {card.title}
-                <span className="text-2xl font-bold text-primary">{card.count}</span>
-              </CardTitle>
-              <CardDescription>{card.description}</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {card.comingSoon ? (
-                <div className="text-center py-4">
-                  <span className="text-sm text-muted-foreground font-medium">COMING SOON</span>
-                </div>
-              ) : (
-                <Link
-                  href={card.href}
-                  className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full"
-                >
-                  Manage {card.title}
-                </Link>
-              )}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2 mb-12">
         <Card>
-          <CardHeader>
+          <CardHeader className="py-4">
             <CardTitle>Profile Information</CardTitle>
             <CardDescription>Your personal details</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 py-4">
             <div>
               <label className="text-sm font-medium">Name</label>
               <p className="text-muted-foreground">{me.name}</p>
@@ -111,11 +86,11 @@ export default async function AccountPage() {
         </Card>
 
         <Card>
-          <CardHeader>
+          <CardHeader className="py-4">
             <CardTitle>Account Details</CardTitle>
             <CardDescription>Account status and role</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4 py-4">
             <div>
               <label className="text-sm font-medium">Role</label>
               <p className="text-muted-foreground capitalize">{me.role}</p>
@@ -134,6 +109,34 @@ export default async function AccountPage() {
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {managementCards.map((card) => (
+          <Card key={card.title} className={`flex flex-col ${card.comingSoon ? "opacity-60" : ""}`}>
+            <CardHeader className="pb-2">
+              <CardTitle className="flex items-center justify-between">
+                {card.title}
+                <span className="text-2xl font-bold text-primary">{card.count}</span>
+              </CardTitle>
+              <CardDescription>{card.description}</CardDescription>
+            </CardHeader>
+            <CardContent className="flex-1 flex flex-col justify-end pt-2">
+              {card.comingSoon ? (
+                <div className="text-center py-2">
+                  <span className="text-sm text-muted-foreground font-medium">COMING SOON</span>
+                </div>
+              ) : (
+                <Link
+                  href={card.href}
+                  className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2 w-full"
+                >
+                  Manage {card.title}
+                </Link>
+              )}
+            </CardContent>
+          </Card>
+        ))}
       </div>
     </div>
   );
