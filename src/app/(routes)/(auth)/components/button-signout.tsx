@@ -1,23 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { signOut } from "@/lib/auth/client";
-import { redirect } from "next/navigation";
 
 type SignOutButtonProps = {
   className?: string;
+  onSuccess?: () => void;
 }
 
 export default function SignOutButton(props: SignOutButtonProps) {
   const [isPending, setIsPending] = useState(false);
 
-  const onSignOut = async () => {
+  const handleSignOut = async () => {
     setIsPending(true);
     await signOut({
       fetchOptions: {
         onSuccess: () => {
           setIsPending(false);
-          redirect("/");
+          if (props.onSuccess) {
+            props.onSuccess();
+          }
         },
       },
     });
@@ -26,7 +29,7 @@ export default function SignOutButton(props: SignOutButtonProps) {
   return (
     <button
       disabled={isPending}
-      onClick={onSignOut}
+      onClick={handleSignOut}
       className={props.className || ""}
     >
       {isPending ? "Logging out..." : "Log Out"}
