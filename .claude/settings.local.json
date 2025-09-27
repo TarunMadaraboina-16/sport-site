@@ -11,7 +11,14 @@
       "Bash(npx shadcn@latest add:*)",
       "WebSearch",
       "WebFetch(domain:unsplash.com)",
-      "WebFetch(domain:www.better-auth.com)"
+      "WebFetch(domain:www.better-auth.com)",
+      "Bash(npm run build:*)",
+      "Bash(npm install)",
+      "Bash(npm run lint)",
+      "Bash(npm uninstall:*)",
+      "Bash(bunx shadcn@latest add:*)",
+      "Bash(bun run:*)",
+      "Bash(git rm:*)"
     ],
     "deny": [],
     "ask": []
