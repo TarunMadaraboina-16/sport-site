@@ -10,7 +10,8 @@
       "Bash(git branch:*)",
       "Bash(npx shadcn@latest add:*)",
       "WebSearch",
-      "WebFetch(domain:unsplash.com)"
+      "WebFetch(domain:unsplash.com)",
+      "WebFetch(domain:www.better-auth.com)"
     ],
     "deny": [],
     "ask": []
