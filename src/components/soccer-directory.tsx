@@ -153,40 +153,6 @@ export const SoccerDirectory = (props: SoccerDirectoryProps) => {
               </div>
             )}
 
-            {(filters.category === "all" || filters.category === "players") && data.players.length > 0 && (
-              <div>
-                <div className="flex items-center gap-2 mb-4">
-                  <h2 className="text-xl font-semibold">Players</h2>
-                  <Badge variant="secondary">{data.players.length}</Badge>
-                </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {data.players.map((player) => (
-                    <EntityCard
-                      key={player.id}
-                      avatarFallback={player.firstName[0]}
-                      title={player.firstName}
-                      subtitle="Soccer Player"
-                      sections={[
-                        {
-                          title: "Details",
-                          content: (
-                            <div className="space-y-1">
-                              <div>Age: {player.age}</div>
-                              <div>Gender: {player.gender}</div>
-                            </div>
-                          )
-                        }
-                      ]}
-                      actions={[
-                        { label: "View Player" },
-                        { label: "Message", variant: "outline" as const }
-                      ]}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
-
             {(filters.category === "all" || filters.category === "trainers") && data.trainers.length > 0 && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
@@ -248,7 +214,7 @@ export const SoccerDirectory = (props: SoccerDirectoryProps) => {
               </div>
             )}
 
-            {data.teams.length === 0 && data.players.length === 0 && data.trainers.length === 0 && (
+            {data.teams.length === 0 && data.trainers.length === 0 && (
               <div className="text-center py-12">
                 <p className="text-muted-foreground">No results found</p>
               </div>

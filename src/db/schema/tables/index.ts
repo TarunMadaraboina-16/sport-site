@@ -8,3 +8,5 @@ export * from "./player";
 export * from "./team-player";
 export * from "./league-team";
 export * from "./trainer";
+export * from "./camp";
+export * from "./tournament";

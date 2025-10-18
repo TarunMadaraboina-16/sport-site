@@ -1,7 +1,7 @@
 "use server";
 
 import { db } from "@/db";
-import { team, player, trainer } from "@/db/schema";
+import { team, player, trainer, camp, tournament } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { unstable_cache, revalidateTag } from "next/cache";
 import { AGE_GROUP_MAPPINGS } from "@/lib/utils/age-groups";
@@ -9,10 +9,12 @@ import { AGE_GROUP_MAPPINGS } from "@/lib/utils/age-groups";
 type Team = typeof team.$inferSelect;
 type Player = typeof player.$inferSelect;
 type Trainer = typeof trainer.$inferSelect;
+type Camp = typeof camp.$inferSelect;
+type Tournament = typeof tournament.$inferSelect;
 
 // Simplified, clean filter interface
 export type SoccerFilters = {
-  category: "teams" | "players" | "trainers" | "all";
+  category: "teams" | "players" | "trainers" | "camps" | "tournaments" | "all";
   ageGroup?: string;      // Direct select value: "U6", "U8", etc.
   gender?: string;        // Direct select value: "male", "female", "coed"
   skillLevel?: string;    // Direct select value: "Beginner", etc.
@@ -28,7 +30,9 @@ const cachedGetSoccerData = unstable_cache(
     const results = {
       teams: [] as Team[],
       players: [] as Player[],
-      trainers: [] as Trainer[]
+      trainers: [] as Trainer[],
+      camps: [] as Camp[],
+      tournaments: [] as Tournament[]
     };
 
     // STEP 1: Fetch Teams with SQL filters
@@ -138,11 +142,71 @@ const cachedGetSoccerData = unstable_cache(
       results.trainers = trainers;
     }
 
+    // STEP 4: Fetch Camps with SQL filters
+    if (category === "all" || category === "camps") {
+      const campConditions = [eq(camp.sport, "soccer"), eq(camp.isActive, true)];
+
+      // Apply direct SQL filters
+      if (ageGroup) {
+        campConditions.push(eq(camp.ageGroup, ageGroup));
+      }
+      if (gender) {
+        campConditions.push(eq(camp.gender, gender));
+      }
+      if (skillLevel) {
+        campConditions.push(eq(camp.skillLevel, skillLevel));
+      }
+
+      let camps = await db.select().from(camp).where(and(...campConditions));
+
+      // Apply search filter if provided
+      if (search && search.trim()) {
+        const searchLower = search.toLowerCase().trim();
+        camps = camps.filter(c =>
+          c.name.toLowerCase().includes(searchLower) ||
+          (c.description && c.description.toLowerCase().includes(searchLower)) ||
+          (c.location && c.location.toLowerCase().includes(searchLower))
+        );
+      }
+
+      results.camps = camps;
+    }
+
+    // STEP 5: Fetch Tournaments with SQL filters
+    if (category === "all" || category === "tournaments") {
+      const tournamentConditions = [eq(tournament.sport, "soccer"), eq(tournament.isActive, true)];
+
+      // Apply direct SQL filters
+      if (ageGroup) {
+        tournamentConditions.push(eq(tournament.ageGroup, ageGroup));
+      }
+      if (gender) {
+        tournamentConditions.push(eq(tournament.gender, gender));
+      }
+      if (skillLevel) {
+        tournamentConditions.push(eq(tournament.skillLevel, skillLevel));
+      }
+
+      let tournaments = await db.select().from(tournament).where(and(...tournamentConditions));
+
+      // Apply search filter if provided
+      if (search && search.trim()) {
+        const searchLower = search.toLowerCase().trim();
+        tournaments = tournaments.filter(t =>
+          t.name.toLowerCase().includes(searchLower) ||
+          (t.description && t.description.toLowerCase().includes(searchLower)) ||
+          (t.location && t.location.toLowerCase().includes(searchLower))
+        );
+      }
+
+      results.tournaments = tournaments;
+    }
+
     return results;
   },
   ["soccer-data"],
   {
-    tags: ["soccer-data", "teams", "players", "trainers"],
+    tags: ["soccer-data", "teams", "players", "trainers", "camps", "tournaments"],
     revalidate: 3600 // 1 hour
   }
 );

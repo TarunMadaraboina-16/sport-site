@@ -26,8 +26,9 @@ export const SoccerFilters = (props: SoccerFiltersProps) => {
   const categories = [
     { value: "all" as const, label: "All" },
     { value: "teams" as const, label: "Teams" },
-    { value: "players" as const, label: "Players" },
-    { value: "trainers" as const, label: "Trainers" }
+    { value: "trainers" as const, label: "Trainers" },
+    { value: "camps" as const, label: "Camps" },
+    { value: "tournaments" as const, label: "Tournaments" }
   ];
 
   return (

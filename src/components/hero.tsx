@@ -1,64 +1,104 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Image from "next/image";
+
+const AVAILABLE_SPORTS = [
+  {
+    name: "Soccer",
+    href: "/sports/soccer",
+    image: "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=600&h=400&fit=crop",
+  },
+  {
+    name: "Fitness",
+    href: "/sports/fitness",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop",
+  },
+];
+
+const COMING_SOON_SPORTS = [
+  {
+    name: "Basketball",
+    image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&h=400&fit=crop",
+  },
+  {
+    name: "Baseball",
+    image: "https://images.unsplash.com/photo-1508817628294-5a453fa0b8fb?w=600&h=400&fit=crop",
+  },
+  {
+    name: "Lacrosse",
+    image: "https://images.unsplash.com/photo-1554068865-24cecd4e34b8?w=600&h=400&fit=crop",
+  },
+  {
+    name: "Tennis",
+    image: "https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?w=600&h=400&fit=crop",
+  },
+];
 
 export const Hero = () => {
   return (
     <div className="bg-background pt-32 pb-24 sm:pt-40 sm:pb-32">
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-              Find Youth Sports
-            </h1>
+        <div className="text-center mb-16">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+            Find Youth Sports
+          </h1>
+          <p className="mt-4 text-lg leading-8 text-muted-foreground">
+            Connect with teams, trainers, camps, and tournaments in your area
+          </p>
+        </div>
 
-            <p className="mt-4 text-lg leading-8 text-muted-foreground">
-              Find local teams, trainers, and players in your area.
-            </p>
-
-            <div className="mt-10 flex items-center gap-x-6">
-              <Button
-                size="lg"
-                render={
-                  <Link href="/sports/soccer" />
-                }
-              >
-                Browse Soccer
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                render={
-                  <Link href="#features" />
-                }
-              >
-                How it works
-              </Button>
-            </div>
+        <div className="mb-12">
+          <h2 className="text-2xl font-semibold mb-6">Available Now</h2>
+          <div className="grid gap-6 md:grid-cols-2">
+            {AVAILABLE_SPORTS.map((sport) => (
+              <Card key={sport.name} className="p-0 relative h-80 overflow-hidden group">
+                <Link href={sport.href} className="absolute inset-0">
+                  <Image
+                    src={sport.image}
+                    alt={sport.name}
+                    fill
+                    className="object-cover transition-transform group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                    <div className="absolute bottom-0 left-0 right-0 p-6">
+                      <span className="bg-primary text-primary-foreground backdrop-blur-sm px-4 py-2 rounded text-lg font-medium">
+                        {sport.name.toUpperCase()}
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </Card>
+            ))}
           </div>
+        </div>
 
-          <div className="flex justify-center lg:justify-end">
-            <Card className="p-0 relative h-80 w-full max-w-lg overflow-hidden">
-              <Link
-                href="/sports/soccer"
-                className="group absolute inset-0"
-              >
-                <Image
-                  src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=600&h=400&fit=crop"
-                  alt="Soccer"
-                  fill
-                  className="object-cover transition-transform group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
-                  <div className="absolute bottom-0 left-0 right-0 p-6">
-                    <span className="bg-primary text-primary-foreground backdrop-blur-sm px-4 py-1 rounded text-sm font-medium">
-                      SOCCER
-                    </span>
+        <div>
+          <h2 className="text-2xl font-semibold mb-6">Coming Soon</h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {COMING_SOON_SPORTS.map((sport) => (
+              <Card key={sport.name} className="p-0 relative h-64 overflow-hidden opacity-60">
+                <div className="absolute inset-0">
+                  <Image
+                    src={sport.image}
+                    alt={sport.name}
+                    fill
+                    className="object-cover grayscale"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="bg-black/80 backdrop-blur-sm px-6 py-3 rounded-lg transform -rotate-12">
+                        <span className="text-white text-xl font-bold">COMING SOON</span>
+                      </div>
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-4">
+                      <span className="bg-muted text-muted-foreground backdrop-blur-sm px-3 py-1 rounded text-sm font-medium">
+                        {sport.name.toUpperCase()}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </Link>
-            </Card>
+              </Card>
+            ))}
           </div>
         </div>
       </div>
@@ -71,15 +111,15 @@ export const HeroFeatures = () => {
   const features = [
     {
       title: "Find Local Teams",
-      description: "Browse youth sports teams in your area looking for new players. Filter by sport, age group, and skill level.",
+      description: "Browse youth sports teams in your area. Filter by sport, age group, and skill level to find the perfect fit.",
     },
     {
       title: "Connect with Trainers",
-      description: "Find qualified trainers and coaches to help develop your child's skills and technique.",
+      description: "Find qualified trainers and coaches to help develop skills and technique across multiple sports.",
     },
     {
-      title: "Join Other Players",
-      description: "Connect with other young players in your area for practice sessions and skill development.",
+      title: "Discover Camps & Tournaments",
+      description: "Find upcoming camps and tournaments in your area to take your game to the next level.",
     },
   ];
 
