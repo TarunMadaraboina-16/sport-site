@@ -29,7 +29,7 @@ export default async function SoccerPage() {
   return (
     <PageLayout
       title="Soccer"
-      description="Connect with teams, players, and trainers in your area"
+      description="Connect with teams, trainers, camps, and tournaments in your area"
       breadcrumbs={[
         { label: "Home", href: "/" },
         { label: "Sports", href: "/" },

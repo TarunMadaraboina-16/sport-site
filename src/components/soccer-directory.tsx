@@ -2,7 +2,7 @@
 
 import { useState, startTransition } from "react";
 import { getSoccerData, invalidateSoccerData, type SoccerFilters as SoccerFiltersType } from "@/actions/soccer";
-import type { team, player, trainer } from "@/db/schema";
+import type { team, player, trainer, camp, tournament } from "@/db/schema";
 import { Badge } from "@/components/ui/badge";
 import { SoccerFilters } from "./soccer-filters";
 import { Loader2 } from "lucide-react";
@@ -12,6 +12,8 @@ type SoccerData = {
   teams: (typeof team.$inferSelect)[];
   players: (typeof player.$inferSelect)[];
   trainers: (typeof trainer.$inferSelect)[];
+  camps: (typeof camp.$inferSelect)[];
+  tournaments: (typeof tournament.$inferSelect)[];
 };
 
 type FilterOptions = {
@@ -214,7 +216,139 @@ export const SoccerDirectory = (props: SoccerDirectoryProps) => {
               </div>
             )}
 
-            {data.teams.length === 0 && data.trainers.length === 0 && (
+            {(filters.category === "all" || filters.category === "camps") && data.camps.length > 0 && (
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <h2 className="text-xl font-semibold">Camps</h2>
+                  <Badge variant="secondary">{data.camps.length}</Badge>
+                </div>
+                <div className="space-y-4">
+                  {data.camps.map((camp) => (
+                    <EntityCard
+                      key={camp.id}
+                      avatarSrc={camp.logoUrl}
+                      avatarFallback={camp.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                      title={camp.name}
+                      subtitle="Soccer Camp"
+                      description={camp.description}
+                      sections={[
+                        {
+                          title: "Details",
+                          content: (
+                            <div className="space-y-1">
+                              {camp.ageGroup && <div>Age: {camp.ageGroup}</div>}
+                              {camp.gender && <div>Gender: {camp.gender}</div>}
+                              {camp.skillLevel && <div>Level: {camp.skillLevel}</div>}
+                              {camp.startDate && camp.endDate && (
+                                <div>Dates: {camp.startDate} - {camp.endDate}</div>
+                              )}
+                            </div>
+                          )
+                        },
+                        {
+                          title: "Registration",
+                          content: (
+                            <div className="space-y-1">
+                              {camp.registrationFee && <div>Fee: ${(camp.registrationFee / 100).toFixed(2)}</div>}
+                              {camp.registrationDeadline && <div>Deadline: {camp.registrationDeadline}</div>}
+                              {camp.maxParticipants && <div>Max participants: {camp.maxParticipants}</div>}
+                            </div>
+                          )
+                        },
+                        {
+                          title: "Contact",
+                          content: (
+                            <div className="space-y-1">
+                              {camp.contactEmail && <div className="truncate">{camp.contactEmail}</div>}
+                              {camp.contactPhone && <div>{camp.contactPhone}</div>}
+                              {!camp.contactEmail && !camp.contactPhone && <div>Not specified</div>}
+                            </div>
+                          )
+                        },
+                        {
+                          title: "Location",
+                          content: camp.location || 'Not specified'
+                        }
+                      ]}
+                      actions={[
+                        { label: "View Details" },
+                        ...(camp.registrationUrl ? [{ label: "Register Now", variant: "outline" as const, href: camp.registrationUrl }] : []),
+                        ...(camp.website ? [{ label: "Visit Website", variant: "outline" as const, href: camp.website }] : [])
+                      ]}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(filters.category === "all" || filters.category === "tournaments") && data.tournaments.length > 0 && (
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <h2 className="text-xl font-semibold">Tournaments</h2>
+                  <Badge variant="secondary">{data.tournaments.length}</Badge>
+                </div>
+                <div className="space-y-4">
+                  {data.tournaments.map((tournament) => (
+                    <EntityCard
+                      key={tournament.id}
+                      avatarSrc={tournament.logoUrl}
+                      avatarFallback={tournament.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                      title={tournament.name}
+                      subtitle="Soccer Tournament"
+                      description={tournament.description}
+                      sections={[
+                        {
+                          title: "Details",
+                          content: (
+                            <div className="space-y-1">
+                              {tournament.ageGroup && <div>Age: {tournament.ageGroup}</div>}
+                              {tournament.gender && <div>Gender: {tournament.gender}</div>}
+                              {tournament.skillLevel && <div>Level: {tournament.skillLevel}</div>}
+                              {tournament.format && <div>Format: {tournament.format}</div>}
+                              {tournament.startDate && tournament.endDate && (
+                                <div>Dates: {tournament.startDate} - {tournament.endDate}</div>
+                              )}
+                            </div>
+                          )
+                        },
+                        {
+                          title: "Registration",
+                          content: (
+                            <div className="space-y-1">
+                              {tournament.entryFee && <div>Entry fee: ${(tournament.entryFee / 100).toFixed(2)}</div>}
+                              {tournament.registrationDeadline && <div>Deadline: {tournament.registrationDeadline}</div>}
+                              {tournament.maxTeams && <div>Max teams: {tournament.maxTeams}</div>}
+                              {tournament.prizeInfo && <div>Prize: {tournament.prizeInfo}</div>}
+                            </div>
+                          )
+                        },
+                        {
+                          title: "Contact",
+                          content: (
+                            <div className="space-y-1">
+                              {tournament.contactEmail && <div className="truncate">{tournament.contactEmail}</div>}
+                              {tournament.contactPhone && <div>{tournament.contactPhone}</div>}
+                              {!tournament.contactEmail && !tournament.contactPhone && <div>Not specified</div>}
+                            </div>
+                          )
+                        },
+                        {
+                          title: "Location",
+                          content: tournament.location || 'Not specified'
+                        }
+                      ]}
+                      actions={[
+                        { label: "View Details" },
+                        ...(tournament.registrationUrl ? [{ label: "Register Team", variant: "outline" as const, href: tournament.registrationUrl }] : []),
+                        ...(tournament.website ? [{ label: "Visit Website", variant: "outline" as const, href: tournament.website }] : [])
+                      ]}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {data.teams.length === 0 && data.trainers.length === 0 && data.camps.length === 0 && data.tournaments.length === 0 && (
               <div className="text-center py-12">
                 <p className="text-muted-foreground">No results found</p>
               </div>
