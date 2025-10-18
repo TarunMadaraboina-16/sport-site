@@ -4,7 +4,6 @@ import { trainer } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { EntityCard } from "@/components/ui/entity-card";
 import { Badge } from "@/components/ui/badge";
-import { SUPPORTED_AGE_GROUPS } from "@/lib/utils/age-groups";
 
 export const metadata = {
   title: "Fitness Trainers",
@@ -24,12 +23,6 @@ async function getFitnessTrainers() {
 
 export default async function FitnessPage() {
   const trainers = await getFitnessTrainers();
-
-  const filterOptions = {
-    ageGroups: SUPPORTED_AGE_GROUPS,
-    genders: ["male", "female", "all"],
-    trainingTypes: ["individual", "group", "both"],
-  };
 
   return (
     <PageLayout

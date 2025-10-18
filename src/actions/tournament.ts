@@ -1,7 +1,7 @@
 "use server";
 
 import { db } from "@/db";
-import { tournament, TournamentType } from "@/db/schema";
+import { tournament } from "@/db/schema";
 import { auth } from "@/lib/auth/server";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";

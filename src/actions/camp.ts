@@ -1,7 +1,7 @@
 "use server";
 
 import { db } from "@/db";
-import { camp, CampType } from "@/db/schema";
+import { camp } from "@/db/schema";
 import { auth } from "@/lib/auth/server";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
