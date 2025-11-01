@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, ReactElement } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -17,7 +17,7 @@ type EntityDialogProps = {
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
-  trigger?: ReactNode;
+  trigger?: ReactElement;
   onSubmit: (e: React.FormEvent) => void | Promise<void>;
   submitLabel?: string;
   children: ReactNode;
