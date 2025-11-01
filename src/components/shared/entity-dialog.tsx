@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, ReactElement } from "react";
+import { ReactNode, ReactElement, JSXElementConstructor } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -17,7 +17,7 @@ type EntityDialogProps = {
   onOpenChange: (open: boolean) => void;
   title: string;
   description?: string;
-  trigger?: ReactElement;
+  trigger?: ReactElement<Record<string, unknown>, string | JSXElementConstructor<any>>;
   onSubmit: (e: React.FormEvent) => void | Promise<void>;
   submitLabel?: string;
   children: ReactNode;
