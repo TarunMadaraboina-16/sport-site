@@ -17,12 +17,13 @@ type FormFieldProps = {
   type?: string;
   placeholder?: string;
   required?: boolean;
+  disabled?: boolean;
 };
 
 export const FormField = (props: FormFieldProps) => {
   return (
-    <div className="grid grid-cols-4 items-center gap-4">
-      <Label htmlFor={props.id} className="text-right">
+    <div className="space-y-2">
+      <Label htmlFor={props.id}>
         {props.label}{props.required && " *"}
       </Label>
       <Input
@@ -30,9 +31,9 @@ export const FormField = (props: FormFieldProps) => {
         type={props.type || "text"}
         value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
-        className="col-span-3"
         placeholder={props.placeholder}
         required={props.required}
+        disabled={props.disabled}
       />
     </div>
   );
@@ -43,18 +44,19 @@ type FormSelectProps = {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  options: Array<{ value: string; label: string }>;
+  options: readonly { readonly value: string; readonly label: string }[];
   placeholder?: string;
+  disabled?: boolean;
 };
 
 export const FormSelect = (props: FormSelectProps) => {
   return (
-    <div className="grid grid-cols-4 items-center gap-4">
-      <Label htmlFor={props.id} className="text-right">
+    <div className="space-y-2">
+      <Label htmlFor={props.id}>
         {props.label}
       </Label>
-      <Select value={props.value} onValueChange={props.onChange}>
-        <SelectTrigger className="col-span-3">
+      <Select value={props.value} onValueChange={props.onChange} disabled={props.disabled}>
+        <SelectTrigger>
           <SelectValue placeholder={props.placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -76,21 +78,22 @@ type FormTextareaProps = {
   onChange: (value: string) => void;
   rows?: number;
   placeholder?: string;
+  disabled?: boolean;
 };
 
 export const FormTextarea = (props: FormTextareaProps) => {
   return (
-    <div className="grid grid-cols-4 items-center gap-4">
-      <Label htmlFor={props.id} className="text-right">
+    <div className="space-y-2">
+      <Label htmlFor={props.id}>
         {props.label}
       </Label>
       <Textarea
         id={props.id}
         value={props.value}
         onChange={(e) => props.onChange(e.target.value)}
-        className="col-span-3"
         rows={props.rows || 3}
         placeholder={props.placeholder}
+        disabled={props.disabled}
       />
     </div>
   );
@@ -108,19 +111,21 @@ type ContactFieldsProps = {
 export const ContactFields = (props: ContactFieldsProps) => {
   return (
     <>
-      <FormField
-        id="contactEmail"
-        label="Contact Email"
-        type="email"
-        value={props.email}
-        onChange={props.onEmailChange}
-      />
-      <FormField
-        id="contactPhone"
-        label="Contact Phone"
-        value={props.phone}
-        onChange={props.onPhoneChange}
-      />
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="contactEmail"
+          label="Contact Email"
+          type="email"
+          value={props.email}
+          onChange={props.onEmailChange}
+        />
+        <FormField
+          id="contactPhone"
+          label="Contact Phone"
+          value={props.phone}
+          onChange={props.onPhoneChange}
+        />
+      </div>
       <FormField
         id="website"
         label="Website"
