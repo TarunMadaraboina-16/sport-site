@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button"
 
 import { cn } from "@/lib/utils"
 
-function Dialog({ ...props }: React.ComponentProps<typeof BaseDialog.Root>) {
-	return <BaseDialog.Root data-slot="dialog" {...props} />
+function Dialog({ modal = true, ...props }: React.ComponentProps<typeof BaseDialog.Root>) {
+	return <BaseDialog.Root data-slot="dialog" modal={modal} {...props} />
 }
 
 function DialogPortal({
@@ -46,7 +46,7 @@ function DialogOverlay({
 		<BaseDialog.Backdrop
 			data-slot="dialog-overlay"
 			className={cn(
-				"fixed inset-0 bg-black/50 transition-all duration-200 [&[data-ending-style]]:opacity-0 [&[data-starting-style]]:opacity-0",
+				"fixed inset-0 bg-black/50 backdrop-blur-sm transition-all duration-200 [&[data-ending-style]]:opacity-0 [&[data-starting-style]]:opacity-0",
 				className
 			)}
 			{...props}
