@@ -1,18 +1,14 @@
-import { Card } from "@/components/ui/card";
 import { PageLayout } from "@/components/layout/page-layout";
-import { getMe } from "@/actions/user";
+import { hasSession } from "@/lib/auth";
 import { getTrainers } from "@/actions/trainer";
-import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { AddTrainerDialog } from "@/components/trainer/add-trainer-dialog";
 import { TrainerActions } from "@/components/trainer/trainer-actions";
-import { EntityCard } from "@/components/ui/entity-card";
+import { EntityCard } from "@/components/shared/entity-card";
+import { EmptyStateCard } from "@/components/shared/empty-state-card";
 
 export default async function TrainersPage() {
-  const me = await getMe();
-
-  if (!me) {
-    redirect("/signin");
-  }
+  await hasSession(await headers());
 
   const trainers = await getTrainers();
 
@@ -28,12 +24,10 @@ export default async function TrainersPage() {
     >
       <div className="grid gap-6 md:grid-cols-2">
         {trainers.length === 0 ? (
-          <Card className="border-dashed border-2 flex items-center justify-center min-h-[200px]">
-            <div className="text-center">
-              <p className="text-muted-foreground mb-4">No trainer profiles added yet</p>
-              <AddTrainerDialog variant="outline" />
-            </div>
-          </Card>
+          <EmptyStateCard
+            message="No trainer profiles added yet"
+            action={<AddTrainerDialog variant="outline" />}
+          />
         ) : (
           <>
             {trainers.map((trainer) => (
@@ -84,11 +78,7 @@ export default async function TrainersPage() {
                 actions={<TrainerActions trainer={trainer} />}
               />
             ))}
-            <Card className="border-dashed border-2 flex items-center justify-center min-h-[200px]">
-              <div className="text-center">
-                <AddTrainerDialog variant="outline" />
-              </div>
-            </Card>
+            <EmptyStateCard action={<AddTrainerDialog variant="outline" />} message="" />
           </>
         )}
       </div>

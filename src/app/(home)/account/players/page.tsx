@@ -1,18 +1,14 @@
-import { Card } from "@/components/ui/card";
 import { PageLayout } from "@/components/layout/page-layout";
-import { getMe } from "@/actions/user";
+import { hasSession } from "@/lib/auth";
 import { getPlayers } from "@/actions/player";
-import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { AddPlayerDialog } from "@/components/player/add-player-dialog";
 import { PlayerActions } from "@/components/player/player-actions";
-import { EntityCard } from "@/components/ui/entity-card";
+import { EntityCard } from "@/components/shared/entity-card";
+import { EmptyStateCard } from "@/components/shared/empty-state-card";
 
 export default async function PlayersPage() {
-  const me = await getMe();
-
-  if (!me) {
-    redirect("/signin");
-  }
+  await hasSession(await headers());
 
   const players = await getPlayers();
 
@@ -28,12 +24,10 @@ export default async function PlayersPage() {
     >
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {players.length === 0 ? (
-          <Card className="border-dashed border-2 flex items-center justify-center min-h-[200px]">
-            <div className="text-center">
-              <p className="text-muted-foreground mb-4">No players added yet</p>
-              <AddPlayerDialog variant="outline" />
-            </div>
-          </Card>
+          <EmptyStateCard
+            message="No players added yet"
+            action={<AddPlayerDialog variant="outline" />}
+          />
         ) : (
           <>
             {players.map((player) => (
@@ -58,11 +52,7 @@ export default async function PlayersPage() {
                 actions={<PlayerActions player={player} />}
               />
             ))}
-            <Card className="border-dashed border-2 flex items-center justify-center min-h-[200px]">
-              <div className="text-center">
-                <AddPlayerDialog variant="outline" />
-              </div>
-            </Card>
+            <EmptyStateCard action={<AddPlayerDialog variant="outline" />} message="" />
           </>
         )}
       </div>
