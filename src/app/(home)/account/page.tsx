@@ -1,17 +1,14 @@
 import { PageLayout } from "@/components/layout/page-layout";
-import { getMe } from "@/actions/user";
+import { hasSession } from "@/lib/auth";
 import { getPlayers } from "@/actions/player";
 import { getTeams } from "@/actions/team";
 import { getTrainers } from "@/actions/trainer";
-import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { ProfileCard, AccountDetailsCard, DangerZoneCard, ManagementCard } from "@/components/account/account-cards";
 
 export default async function AccountPage() {
-  const me = await getMe();
-
-  if (!me) {
-    redirect("/signin");
-  }
+  const session = await hasSession(await headers());
+  const user = session.user;
 
   const players = await getPlayers();
   const teams = await getTeams();
@@ -62,8 +59,8 @@ export default async function AccountPage() {
       ]}
     >
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <ProfileCard user={me} />
-        <AccountDetailsCard user={me} />
+        <ProfileCard user={user} />
+        <AccountDetailsCard user={user} />
         <DangerZoneCard />
         {managementCards.map((card) => (
           <ManagementCard key={card.title} card={card} />
