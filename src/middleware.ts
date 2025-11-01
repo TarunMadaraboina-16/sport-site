@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { headers } from "next/headers";
+import { getSession } from "@/lib/auth";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -10,10 +12,10 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // Check for Better Auth session cookie
-  const sessionToken = request.cookies.get("better-auth.session_token");
+  // Check authentication for protected routes
+  const session = await getSession(await headers());
 
-  if (!sessionToken) {
+  if (!session) {
     return NextResponse.redirect(new URL("/signin", request.url));
   }
 
