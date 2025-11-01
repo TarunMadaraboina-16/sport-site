@@ -1,19 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { deletePlayer } from "@/actions/player";
 import { PlayerType } from "@/db/schema";
 import { EditPlayerDialog } from "@/components/player/edit-player-dialog";
-import {
-  AlertDialog,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { EntityActions } from "@/components/shared/entity-actions";
 import { Button } from "@/components/ui/button";
 
 type PlayerActionsProps = {
@@ -21,54 +11,20 @@ type PlayerActionsProps = {
 }
 
 export const PlayerActions = (props: PlayerActionsProps) => {
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  const handleDelete = async () => {
-    setIsDeleting(true);
-    try {
-      await deletePlayer(props.player.id);
-    } catch (error) {
-      console.error("Failed to delete player:", error);
-    } finally {
-      setIsDeleting(false);
-    }
-  };
-
   return (
-    <div className="flex gap-2">
-      <EditPlayerDialog player={props.player}>
-        <Button variant="outline" className="flex-1">
-          Edit
-        </Button>
-      </EditPlayerDialog>
-
-      <AlertDialog>
-        <AlertDialogTrigger
-          render={
-            <Button
-              disabled={isDeleting}
-              variant="destructive"
-              className="flex-1"
-            >
-              {isDeleting ? "Removing..." : "Remove"}
-            </Button>
-          }
-        />
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Remove Player</AlertDialogTitle>
-            <AlertDialogDescription>
-              Are you sure you want to remove {props.player.firstName} {props.player.lastName}? This action cannot be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogClose render={<Button variant="outline" disabled={isDeleting}>Cancel</Button>} />
-            <Button onClick={handleDelete} variant="destructive" disabled={isDeleting}>
-              {isDeleting ? "Removing..." : "Remove"}
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
+    <EntityActions
+      entityId={props.player.id}
+      entityName="Player"
+      displayName={`${props.player.firstName} ${props.player.lastName}`}
+      onDelete={deletePlayer}
+      layout="compact"
+      editDialog={
+        <EditPlayerDialog player={props.player}>
+          <Button variant="outline" size="sm" className="flex-1">
+            Edit
+          </Button>
+        </EditPlayerDialog>
+      }
+    />
   );
 };
