@@ -39,6 +39,9 @@ export const auth = betterAuth({
       });
     },
   },
+  telemetry: {
+    enabled: false,
+  },
 });
 
 export type Session = typeof auth.$Infer.Session;
@@ -53,7 +56,7 @@ export const getSession = cache(async (headerObject?: Headers): Promise<Session 
 export const hasSession = async (headerObject?: Headers): Promise<Session> => {
   const session = await getSession(headerObject);
   if (!session) {
-    redirect('/login');
+    redirect('/signin');
   }
   return session;
 };
