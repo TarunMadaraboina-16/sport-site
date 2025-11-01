@@ -1,49 +1,23 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
+import { EntityDialog } from "@/components/shared/entity-dialog";
+import { FormField, FormSelect, FormTextarea } from "@/components/shared/form-fields";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { updateTrainer } from "@/actions/trainer";
 import { TrainerType } from "@/db/schema";
 import { SUPPORTED_AGE_GROUPS } from "@/lib/utils/age-groups";
-import {
-  AlertDialog,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
+import { useFormData } from "@/hooks/useFormData";
 
 type EditTrainerDialogProps = {
   trainer: TrainerType;
-  children: React.ReactNode;
+  children: React.ReactElement<Record<string, unknown>>;
 }
 
 export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [formData, setFormData] = useState({
+  const { formData, updateField, setFormData } = useFormData({
     name: "",
     description: "",
     logoUrl: "",
@@ -54,16 +28,12 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
     trainerType: "",
     trainingLocation: "",
     trainingType: "",
-    willingToTravel: false,
-    daysOfWeek: [] as string[],
-    timeSlots: [] as string[],
-    ageGroups: [] as string[],
+    willingToTravel: "false",
     genderServed: "",
-    accolades: [] as string[],
-    certificates: [] as string[],
-    sports: [] as string[],
-    isPublic: true,
-    isActive: true,
+    sports: "",
+    ageGroups: [] as string[],
+    isPublic: "true",
+    isActive: "true",
   });
 
   useEffect(() => {
@@ -79,19 +49,36 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
         trainerType: props.trainer.trainerType,
         trainingLocation: props.trainer.trainingLocation,
         trainingType: props.trainer.trainingType,
-        willingToTravel: props.trainer.willingToTravel || false,
-        daysOfWeek: props.trainer.daysOfWeek || [],
-        timeSlots: props.trainer.timeSlots || [],
-        ageGroups: props.trainer.ageGroups || [],
+        willingToTravel: props.trainer.willingToTravel ? "true" : "false",
         genderServed: props.trainer.genderServed || "",
-        accolades: props.trainer.accolades || [],
-        certificates: props.trainer.certificates || [],
-        sports: props.trainer.sports || ["soccer"],
-        isPublic: props.trainer.isPublic || true,
-        isActive: props.trainer.isActive || true,
+        sports: props.trainer.sports[0] || "soccer",
+        ageGroups: props.trainer.ageGroups || [],
+        isPublic: props.trainer.isPublic ? "true" : "false",
+        isActive: props.trainer.isActive ? "true" : "false",
       });
     }
-  }, [open, props.trainer]);
+  }, [open, props.trainer, setFormData]);
+
+  const handleReset = () => {
+    setFormData({
+      name: props.trainer.name,
+      description: props.trainer.description || "",
+      logoUrl: props.trainer.logoUrl || "",
+      primaryAddress: props.trainer.primaryAddress || "",
+      contactEmail: props.trainer.contactEmail || "",
+      contactPhone: props.trainer.contactPhone || "",
+      website: props.trainer.website || "",
+      trainerType: props.trainer.trainerType,
+      trainingLocation: props.trainer.trainingLocation,
+      trainingType: props.trainer.trainingType,
+      willingToTravel: props.trainer.willingToTravel ? "true" : "false",
+      genderServed: props.trainer.genderServed || "",
+      sports: props.trainer.sports[0] || "soccer",
+      ageGroups: props.trainer.ageGroups || [],
+      isPublic: props.trainer.isPublic ? "true" : "false",
+      isActive: props.trainer.isActive ? "true" : "false",
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -108,14 +95,10 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
         trainerType: formData.trainerType as "independent" | "business",
         trainingLocation: formData.trainingLocation as "indoor" | "outdoor" | "both",
         trainingType: formData.trainingType as "individual" | "group" | "both",
-        willingToTravel: formData.willingToTravel,
-        daysOfWeek: formData.daysOfWeek.length > 0 ? formData.daysOfWeek : undefined,
-        timeSlots: formData.timeSlots.length > 0 ? formData.timeSlots : undefined,
-        ageGroups: formData.ageGroups.length > 0 ? formData.ageGroups : undefined,
+        willingToTravel: formData.willingToTravel === "true",
         genderServed: formData.genderServed as "male" | "female" | "both" || undefined,
-        accolades: formData.accolades.length > 0 ? formData.accolades : undefined,
-        certificates: formData.certificates.length > 0 ? formData.certificates : undefined,
-        sports: formData.sports,
+        sports: [formData.sports],
+        ageGroups: formData.ageGroups.length > 0 ? formData.ageGroups : undefined,
       });
       setOpen(false);
     } catch (error) {
@@ -135,279 +118,164 @@ export const EditTrainerDialog = (props: EditTrainerDialogProps) => {
     }));
   };
 
-  const handleReset = () => {
-    setFormData({
-      name: props.trainer.name,
-      description: props.trainer.description || "",
-      logoUrl: props.trainer.logoUrl || "",
-      primaryAddress: props.trainer.primaryAddress || "",
-      contactEmail: props.trainer.contactEmail || "",
-      contactPhone: props.trainer.contactPhone || "",
-      website: props.trainer.website || "",
-      trainerType: props.trainer.trainerType,
-      trainingLocation: props.trainer.trainingLocation,
-      trainingType: props.trainer.trainingType,
-      willingToTravel: props.trainer.willingToTravel || false,
-      daysOfWeek: props.trainer.daysOfWeek || [],
-      timeSlots: props.trainer.timeSlots || [],
-      ageGroups: props.trainer.ageGroups || [],
-      genderServed: props.trainer.genderServed || "",
-      accolades: props.trainer.accolades || [],
-      certificates: props.trainer.certificates || [],
-      sports: props.trainer.sports,
-      isPublic: props.trainer.isPublic || true,
-      isActive: props.trainer.isActive || true,
-    });
-  };
-
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={props.children as React.ReactElement<Record<string, unknown>>} />
-      <DialogContent className="sm:max-w-[700px] max-h-[80vh] overflow-y-auto">
-        <form onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>Edit Trainer Profile</DialogTitle>
-            <DialogDescription>
-              Update trainer information for {props.trainer.name}.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            {/* Basic Information */}
-            <div className="grid items-center gap-2">
-              <Label htmlFor="name">Name/Organization *</Label>
-              <Input
-                id="name"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                required
-              />
-            </div>
-
-            <div className="grid items-center gap-2">
-              <Label htmlFor="description">Description</Label>
-              <Textarea
-                id="description"
-                value={formData.description}
-                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                rows={3}
-                placeholder="Describe your training approach and experience"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="trainerType">Trainer Type *</Label>
-                <Select value={formData.trainerType} onValueChange={(value) => setFormData({ ...formData, trainerType: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="independent">Independent</SelectItem>
-                    <SelectItem value="business">Business</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="logoUrl">Logo/Photo URL</Label>
-                <Input
-                  id="logoUrl"
-                  value={formData.logoUrl}
-                  onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
-                  placeholder="https://example.com/logo.png"
-                />
-              </div>
-            </div>
-
-            {/* Training Details */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="trainingLocation">Training Location *</Label>
-                <Select value={formData.trainingLocation} onValueChange={(value) => setFormData({ ...formData, trainingLocation: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="indoor">Indoor</SelectItem>
-                    <SelectItem value="outdoor">Outdoor</SelectItem>
-                    <SelectItem value="both">Both</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="trainingType">Training Type *</Label>
-                <Select value={formData.trainingType} onValueChange={(value) => setFormData({ ...formData, trainingType: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="individual">Individual</SelectItem>
-                    <SelectItem value="group">Group</SelectItem>
-                    <SelectItem value="both">Both</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="flex items-center space-x-2">
+    <EntityDialog
+      open={open}
+      onOpenChange={setOpen}
+      title="Edit Trainer Profile"
+      description={`Update trainer information for ${props.trainer.name}`}
+      submitLabel="Update Trainer"
+      onSubmit={handleSubmit}
+      onReset={handleReset}
+      trigger={props.children}
+    >
+      <FormField
+        id="name"
+        label="Name/Organization"
+        value={formData.name}
+        onChange={updateField('name')}
+        required
+      />
+      <FormTextarea
+        id="description"
+        label="Description"
+        value={formData.description}
+        onChange={updateField('description')}
+        placeholder="Describe your training approach and experience"
+      />
+      <div className="grid grid-cols-2 gap-4">
+        <FormSelect
+          id="trainerType"
+          label="Trainer Type"
+          value={formData.trainerType}
+          onChange={updateField('trainerType')}
+          options={[
+            { value: "independent", label: "Independent" },
+            { value: "business", label: "Business" },
+          ]}
+        />
+        <FormField
+          id="logoUrl"
+          label="Logo/Photo URL"
+          value={formData.logoUrl}
+          onChange={updateField('logoUrl')}
+          placeholder="https://example.com/logo.png"
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormSelect
+          id="trainingLocation"
+          label="Training Location"
+          value={formData.trainingLocation}
+          onChange={updateField('trainingLocation')}
+          options={[
+            { value: "indoor", label: "Indoor" },
+            { value: "outdoor", label: "Outdoor" },
+            { value: "both", label: "Both" },
+          ]}
+        />
+        <FormSelect
+          id="trainingType"
+          label="Training Type"
+          value={formData.trainingType}
+          onChange={updateField('trainingType')}
+          options={[
+            { value: "individual", label: "Individual" },
+            { value: "group", label: "Group" },
+            { value: "both", label: "Both" },
+          ]}
+        />
+      </div>
+      <div className="flex items-center space-x-2">
+        <Checkbox
+          id="willingToTravel"
+          checked={formData.willingToTravel === "true"}
+          onCheckedChange={(checked) => updateField('willingToTravel')(checked ? "true" : "false")}
+        />
+        <Label htmlFor="willingToTravel">Willing to travel to client location</Label>
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormSelect
+          id="genderServed"
+          label="Gender Served"
+          value={formData.genderServed}
+          onChange={updateField('genderServed')}
+          options={[
+            { value: "male", label: "Male" },
+            { value: "female", label: "Female" },
+            { value: "both", label: "Both" },
+          ]}
+        />
+        <FormSelect
+          id="sport"
+          label="Sports"
+          value={formData.sports}
+          onChange={updateField('sports')}
+          options={sports.map((sport) => ({ value: sport.toLowerCase(), label: sport }))}
+        />
+      </div>
+      <div className="grid items-center gap-2">
+        <Label>Age Groups</Label>
+        <div className="grid grid-cols-4 gap-2">
+          {ageGroupOptions.map((age) => (
+            <div key={age} className="flex items-center space-x-2">
               <Checkbox
-                id="willingToTravel"
-                checked={formData.willingToTravel}
-                onCheckedChange={(checked) => setFormData({ ...formData, willingToTravel: !!checked })}
+                id={`age-${age}`}
+                checked={formData.ageGroups.includes(age)}
+                onCheckedChange={(checked) => handleArrayFieldChange('ageGroups', age, !!checked)}
               />
-              <Label htmlFor="willingToTravel">Willing to travel to client location</Label>
+              <Label htmlFor={`age-${age}`} className="text-sm">{age}</Label>
             </div>
-
-            {/* Demographics */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="genderServed">Gender Served</Label>
-                <Select value={formData.genderServed} onValueChange={(value) => setFormData({ ...formData, genderServed: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="male">Male</SelectItem>
-                    <SelectItem value="female">Female</SelectItem>
-                    <SelectItem value="both">Both</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="sport">Sports</Label>
-                <Select value={formData.sports[0]} onValueChange={(value) => setFormData({ ...formData, sports: [value as string] })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {sports.map((sport) => (
-                      <SelectItem key={sport} value={sport.toLowerCase()}>
-                        {sport}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* Age Groups */}
-            <div className="grid items-center gap-2">
-              <Label>Age Groups Served</Label>
-              <div className="grid grid-cols-4 gap-2">
-                {ageGroupOptions.map((age) => (
-                  <div key={age} className="flex items-center space-x-2">
-                    <Checkbox
-                      id={`age-${age}`}
-                      checked={formData.ageGroups.includes(age)}
-                      onCheckedChange={(checked) => handleArrayFieldChange('ageGroups', age, !!checked)}
-                    />
-                    <Label htmlFor={`age-${age}`} className="text-sm">{age}</Label>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Contact Information */}
-            <div className="grid items-center gap-2">
-              <Label htmlFor="primaryAddress">Primary Address</Label>
-              <Input
-                id="primaryAddress"
-                value={formData.primaryAddress}
-                onChange={(e) => setFormData({ ...formData, primaryAddress: e.target.value })}
-                placeholder="Street Address, City, State"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="contactEmail">Contact Email</Label>
-                <Input
-                  id="contactEmail"
-                  type="email"
-                  value={formData.contactEmail}
-                  onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                />
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="contactPhone">Contact Phone</Label>
-                <Input
-                  id="contactPhone"
-                  value={formData.contactPhone}
-                  onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                />
-              </div>
-            </div>
-
-            <div className="grid items-center gap-2">
-              <Label htmlFor="website">Website</Label>
-              <Input
-                id="website"
-                value={formData.website}
-                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                placeholder="https://example.com"
-              />
-            </div>
-
-
-            {/* Visibility Settings */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="isPublic"
-                  checked={formData.isPublic}
-                  onCheckedChange={(checked) => setFormData({ ...formData, isPublic: !!checked })}
-                />
-                <Label htmlFor="isPublic">Publicly visible</Label>
-              </div>
-
-              <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="isActive"
-                  checked={formData.isActive}
-                  onCheckedChange={(checked) => setFormData({ ...formData, isActive: !!checked })}
-                />
-                <Label htmlFor="isActive">Currently active</Label>
-              </div>
-            </div>
-          </div>
-          <DialogFooter>
-            <div className="flex gap-2">
-              <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-                Cancel
-              </Button>
-              <AlertDialog>
-                <AlertDialogTrigger
-                  render={
-                    <Button type="button" variant="destructive">
-                      Reset
-                    </Button>
-                  }
-                />
-                <AlertDialogContent>
-                  <AlertDialogHeader>
-                    <AlertDialogTitle>Reset Form</AlertDialogTitle>
-                    <AlertDialogDescription>
-                      Are you sure you want to reset all changes? This will restore the original values.
-                    </AlertDialogDescription>
-                  </AlertDialogHeader>
-                  <AlertDialogFooter>
-                    <AlertDialogClose
-                      render={<Button variant="outline">Cancel</Button>}
-                    />
-                    <AlertDialogClose
-                      render={<Button variant="destructive" onClick={handleReset}>Reset</Button>}
-                    />
-                  </AlertDialogFooter>
-                </AlertDialogContent>
-              </AlertDialog>
-            </div>
-            <Button type="submit">Update Trainer</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+          ))}
+        </div>
+      </div>
+      <FormField
+        id="primaryAddress"
+        label="Primary Address"
+        value={formData.primaryAddress}
+        onChange={updateField('primaryAddress')}
+        placeholder="Street Address, City, State"
+      />
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="contactEmail"
+          label="Contact Email"
+          type="email"
+          value={formData.contactEmail}
+          onChange={updateField('contactEmail')}
+        />
+        <FormField
+          id="contactPhone"
+          label="Contact Phone"
+          value={formData.contactPhone}
+          onChange={updateField('contactPhone')}
+        />
+      </div>
+      <FormField
+        id="website"
+        label="Website"
+        value={formData.website}
+        onChange={updateField('website')}
+        placeholder="https://example.com"
+      />
+      <div className="grid grid-cols-2 gap-4">
+        <div className="flex items-center space-x-2">
+          <Checkbox
+            id="isPublic"
+            checked={formData.isPublic === "true"}
+            onCheckedChange={(checked) => updateField('isPublic')(checked ? "true" : "false")}
+          />
+          <Label htmlFor="isPublic">Publicly visible</Label>
+        </div>
+        <div className="flex items-center space-x-2">
+          <Checkbox
+            id="isActive"
+            checked={formData.isActive === "true"}
+            onCheckedChange={(checked) => updateField('isActive')(checked ? "true" : "false")}
+          />
+          <Label htmlFor="isActive">Currently active</Label>
+        </div>
+      </div>
+    </EntityDialog>
   );
 };

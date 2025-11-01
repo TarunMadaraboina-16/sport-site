@@ -2,27 +2,11 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { EntityDialog } from "@/components/shared/entity-dialog";
+import { FormField, FormSelect, FormTextarea } from "@/components/shared/form-fields";
 import { createTeam } from "@/actions/team";
-import { SUPPORTED_AGE_GROUPS } from "@/lib/utils/age-groups";
+import { AGE_GROUPS, GENDERS, SKILL_LEVELS, SPORTS, TEAM_TYPES, FIELD_TYPES, SEASON_TYPES } from "@/lib/constants/form-options";
+import { useFormData } from "@/hooks/useFormData";
 
 type AddTeamDialogProps = {
   variant?: "default" | "outline";
@@ -30,7 +14,7 @@ type AddTeamDialogProps = {
 
 export const AddTeamDialog = (props: AddTeamDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [formData, setFormData] = useState({
+  const { formData, updateField, resetForm } = useFormData({
     name: "",
     description: "",
     sport: "soccer",
@@ -68,225 +52,168 @@ export const AddTeamDialog = (props: AddTeamDialogProps) => {
         seasonType: formData.seasonType as "full_season" | "select_team" || undefined,
         seasonStart: formData.seasonStart || undefined,
         seasonEnd: formData.seasonEnd || undefined,
-        registrationFee: formData.registrationFee ? parseInt(formData.registrationFee) * 100 : undefined, // Convert to cents
+        registrationFee: formData.registrationFee ? parseInt(formData.registrationFee) * 100 : undefined,
         contactEmail: formData.contactEmail || undefined,
         contactPhone: formData.contactPhone || undefined,
         website: formData.website || undefined,
         requirements: formData.requirements || undefined,
       });
       setOpen(false);
-      // Reset form
-      setFormData({
-        name: "",
-        description: "",
-        sport: "soccer",
-        logoUrl: "",
-        location: "",
-        ageGroup: "",
-        gender: "",
-        teamType: "",
-        skillLevel: "",
-        fieldType: "",
-        seasonType: "",
-        seasonStart: "",
-        seasonEnd: "",
-        registrationFee: "",
-        contactEmail: "",
-        contactPhone: "",
-        website: "",
-        requirements: "",
-      });
+      resetForm();
     } catch (error) {
       console.error("Failed to create team:", error);
     }
   };
 
-  const sports = ["Soccer"];
-  const ageGroups = SUPPORTED_AGE_GROUPS;
-  const skillLevels = ["Beginner", "Intermediate", "Advanced", "All Levels"];
-
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger
-        render={
-          <Button variant={props.variant || "default"}>
-            Add Team
-          </Button>
-        }
+    <EntityDialog
+      open={open}
+      onOpenChange={setOpen}
+      title="Add New Team"
+      description="Create a new team listing"
+      submitLabel="Add Team"
+      onSubmit={handleSubmit}
+      onReset={resetForm}
+      trigger={<Button variant={props.variant || "default"}>Add Team</Button>}
+    >
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="name"
+          label="Team Name"
+          value={formData.name}
+          onChange={updateField('name')}
+          required
+        />
+        <FormField
+          id="website"
+          label="Website"
+          value={formData.website}
+          onChange={updateField('website')}
+          placeholder="https://example.com"
+        />
+      </div>
+      <FormTextarea
+        id="description"
+        label="Description"
+        value={formData.description}
+        onChange={updateField('description')}
       />
-      <DialogContent className="sm:max-w-[600px] max-h-[80vh] overflow-y-auto">
-        <form onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>Add New Team</DialogTitle>
-            <DialogDescription>
-              Create a new team listing for your organization.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            {/* Basic Information */}
-            <div className="grid items-center gap-2">
-              <Label htmlFor="name">Team Name *</Label>
-              <Input
-                id="name"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                required
-              />
-            </div>
-
-            <div className="grid items-center gap-2">
-              <Label htmlFor="description">Description</Label>
-              <Textarea
-                id="description"
-                value={formData.description}
-                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                rows={3}
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="sport">Sport</Label>
-                <Select value={formData.sport} onValueChange={(value) => setFormData({ ...formData, sport: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {sports.map((sport) => (
-                      <SelectItem key={sport} value={sport.toLowerCase()}>
-                        {sport}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="logoUrl">Logo URL</Label>
-                <Input
-                  id="logoUrl"
-                  value={formData.logoUrl}
-                  onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
-                  placeholder="https://example.com/logo.png"
-                />
-              </div>
-            </div>
-
-            {/* Team Classification */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="ageGroup">Age Group</Label>
-                <Select value={formData.ageGroup} onValueChange={(value) => setFormData({ ...formData, ageGroup: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {ageGroups.map((age) => (
-                      <SelectItem key={age} value={age}>
-                        {age}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="gender">Gender</Label>
-                <Select value={formData.gender} onValueChange={(value) => setFormData({ ...formData, gender: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="male">Male</SelectItem>
-                    <SelectItem value="female">Female</SelectItem>
-                    <SelectItem value="coed">Coed</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="teamType">Team Type</Label>
-                <Select value={formData.teamType} onValueChange={(value) => setFormData({ ...formData, teamType: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="recreational">Recreational</SelectItem>
-                    <SelectItem value="travel">Travel</SelectItem>
-                    <SelectItem value="both">Both</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="skillLevel">Skill Level</Label>
-                <Select value={formData.skillLevel} onValueChange={(value) => setFormData({ ...formData, skillLevel: value as string })}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {skillLevels.map((level) => (
-                      <SelectItem key={level} value={level}>
-                        {level}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* Contact Information */}
-            <div className="grid items-center gap-2">
-              <Label htmlFor="location">Location</Label>
-              <Input
-                id="location"
-                value={formData.location}
-                onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                placeholder="City, State"
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid items-center gap-2">
-                <Label htmlFor="contactEmail">Contact Email</Label>
-                <Input
-                  id="contactEmail"
-                  type="email"
-                  value={formData.contactEmail}
-                  onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                />
-              </div>
-
-              <div className="grid items-center gap-2">
-                <Label htmlFor="contactPhone">Contact Phone</Label>
-                <Input
-                  id="contactPhone"
-                  value={formData.contactPhone}
-                  onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                />
-              </div>
-            </div>
-
-            <div className="grid items-center gap-2">
-              <Label htmlFor="website">Website</Label>
-              <Input
-                id="website"
-                value={formData.website}
-                onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                placeholder="https://example.com"
-              />
-            </div>
-          </div>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button type="submit">Add Team</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+      <FormTextarea
+        id="requirements"
+        label="Requirements"
+        value={formData.requirements}
+        onChange={updateField('requirements')}
+      />
+      <div className="grid grid-cols-2 gap-4">
+        <FormSelect
+          id="sport"
+          label="Sport"
+          value={formData.sport}
+          onChange={updateField('sport')}
+          options={SPORTS.map((s) => ({ value: s.toLowerCase(), label: s }))}
+        />
+        <FormField
+          id="logoUrl"
+          label="Logo URL"
+          value={formData.logoUrl}
+          onChange={updateField('logoUrl')}
+          placeholder="https://example.com/logo.png"
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="location"
+          label="Location"
+          value={formData.location}
+          onChange={updateField('location')}
+        />
+        <FormSelect
+          id="ageGroup"
+          label="Age Group"
+          value={formData.ageGroup}
+          onChange={updateField('ageGroup')}
+          options={AGE_GROUPS.map((age) => ({ value: age, label: age }))}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormSelect
+          id="gender"
+          label="Gender"
+          value={formData.gender}
+          onChange={updateField('gender')}
+          options={GENDERS}
+        />
+        <FormSelect
+          id="teamType"
+          label="Team Type"
+          value={formData.teamType}
+          onChange={updateField('teamType')}
+          options={TEAM_TYPES}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormSelect
+          id="skillLevel"
+          label="Skill Level"
+          value={formData.skillLevel}
+          onChange={updateField('skillLevel')}
+          options={SKILL_LEVELS.map((s) => ({ value: s, label: s }))}
+        />
+        <FormSelect
+          id="fieldType"
+          label="Field Type"
+          value={formData.fieldType}
+          onChange={updateField('fieldType')}
+          options={FIELD_TYPES}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormSelect
+          id="seasonType"
+          label="Season Type"
+          value={formData.seasonType}
+          onChange={updateField('seasonType')}
+          options={SEASON_TYPES}
+        />
+        <FormField
+          id="registrationFee"
+          label="Registration Fee ($)"
+          type="number"
+          value={formData.registrationFee}
+          onChange={updateField('registrationFee')}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="seasonStart"
+          label="Season Start"
+          type="date"
+          value={formData.seasonStart}
+          onChange={updateField('seasonStart')}
+        />
+        <FormField
+          id="seasonEnd"
+          label="Season End"
+          type="date"
+          value={formData.seasonEnd}
+          onChange={updateField('seasonEnd')}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="contactEmail"
+          label="Contact Email"
+          type="email"
+          value={formData.contactEmail}
+          onChange={updateField('contactEmail')}
+        />
+        <FormField
+          id="contactPhone"
+          label="Contact Phone"
+          value={formData.contactPhone}
+          onChange={updateField('contactPhone')}
+        />
+      </div>
+    </EntityDialog>
   );
 };

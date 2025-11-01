@@ -1,16 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { EntityDialog } from "@/components/shared/entity-dialog";
+import { FormField, FormSelect } from "@/components/shared/form-fields";
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
@@ -18,19 +11,19 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { updatePlayer } from "@/actions/player";
 import { PlayerType } from "@/db/schema";
+import { SPORTS } from "@/lib/constants/form-options";
+import { useFormData } from "@/hooks/useFormData";
 
 type EditPlayerDialogProps = {
   player: PlayerType;
-  children: React.ReactNode;
+  children: React.ReactElement<Record<string, unknown>>;
 }
 
 export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
   const [open, setOpen] = useState(false);
-  const [formData, setFormData] = useState({
+  const { formData, updateField, setField, setFormData } = useFormData({
     firstName: "",
     lastName: "",
     age: "",
@@ -38,7 +31,6 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
     customGender: "",
     primarySport: "",
   });
-
 
   useEffect(() => {
     if (open) {
@@ -51,7 +43,18 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
         primarySport: props.player.primarySport || "",
       });
     }
-  }, [open, props.player]);
+  }, [open, props.player, setFormData]);
+
+  const handleReset = () => {
+    setFormData({
+      firstName: props.player.firstName,
+      lastName: props.player.lastName || "",
+      age: props.player.age.toString(),
+      gender: ["male", "female"].includes(props.player.gender) ? props.player.gender : "other",
+      customGender: !["male", "female"].includes(props.player.gender) ? props.player.gender : "",
+      primarySport: props.player.primarySport || "",
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,115 +74,79 @@ export const EditPlayerDialog = (props: EditPlayerDialogProps) => {
     }
   };
 
-  const sports = ["Soccer"];
-
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={props.children as React.ReactElement<Record<string, unknown>>} />
-      <DialogContent className="sm:max-w-[425px]">
-        <form onSubmit={handleSubmit}>
-          <DialogHeader>
-            <DialogTitle>Edit Player</DialogTitle>
-            <DialogDescription>
-              Update player information for {props.player.firstName}.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="grid items-center gap-2">
-              <Label htmlFor="firstName">
-                First Name *
-              </Label>
-              <Input
-                id="firstName"
-                value={formData.firstName}
-                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                required
-              />
-            </div>
-            <div className="grid items-center gap-2">
-              <Label htmlFor="lastName">
-                Last Name
-              </Label>
-              <Input
-                id="lastName"
-                value={formData.lastName}
-                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-              />
-            </div>
-            <div className="grid items-center gap-2">
-              <Label htmlFor="age">
-                Age *
-              </Label>
-              <Input
-                id="age"
-                type="number"
-                min="3"
-                max="18"
-                value={formData.age}
-                onChange={(e) => setFormData({ ...formData, age: e.target.value })}
-                required
-              />
-            </div>
-            <div className="grid items-center gap-2">
-              <Label htmlFor="gender">
-                Gender *
-              </Label>
-              <div className="flex gap-2">
-                <Select
-                  value={formData.gender}
-                  onValueChange={(value) => {
-                    setFormData({ ...formData, gender: value, customGender: "" });
-                  }}
-                >
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select gender" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="male">Male</SelectItem>
-                    <SelectItem value="female">Female</SelectItem>
-                    <SelectItem value="other">Other</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Input
-                  value={formData.customGender}
-                  onChange={(e) => setFormData({ ...formData, customGender: e.target.value })}
-                  placeholder="Specify gender"
-                  disabled={formData.gender !== "other"}
-                  className="w-full"
-                />
-              </div>
-            </div>
-            <div className="grid items-center gap-2">
-              <Label htmlFor="primarySport">
-                Primary Sport
-              </Label>
-              <Select
-                value={formData.primarySport}
-                onValueChange={(value) => {
-                  setFormData({ ...formData, primarySport: value });
-                }}
-              >
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select primary sport" />
-                </SelectTrigger>
-                <SelectContent>
-                  {sports.map((sport) => (
-                    <SelectItem key={sport} value={sport.toLowerCase()}>
-                      {sport}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => setOpen(false)}>
-              Cancel
-            </Button>
-            <Button type="submit">Update Player</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
+    <EntityDialog
+      open={open}
+      onOpenChange={setOpen}
+      title="Edit Player"
+      description={`Update player information for ${props.player.firstName}.`}
+      submitLabel="Update Player"
+      onSubmit={handleSubmit}
+      onReset={handleReset}
+      trigger={props.children}
+    >
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="firstName"
+          label="First Name"
+          value={formData.firstName}
+          onChange={updateField('firstName')}
+          required
+        />
+        <FormField
+          id="lastName"
+          label="Last Name"
+          value={formData.lastName}
+          onChange={updateField('lastName')}
+        />
+      </div>
+      <div className="grid grid-cols-2 gap-4">
+        <FormField
+          id="age"
+          label="Age"
+          type="number"
+          value={formData.age}
+          onChange={updateField('age')}
+          required
+        />
+        <div className="space-y-2">
+          <Label htmlFor="gender">
+            Gender *
+          </Label>
+          <Select
+            value={formData.gender}
+            onValueChange={(value) => {
+              setField('gender', value);
+              setField('customGender', '');
+            }}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Select gender" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="male">Male</SelectItem>
+              <SelectItem value="female">Female</SelectItem>
+              <SelectItem value="other">Other</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+      {formData.gender === "other" && (
+        <FormField
+          id="customGender"
+          label="Specify Gender"
+          value={formData.customGender}
+          onChange={updateField('customGender')}
+        />
+      )}
+      <FormSelect
+        id="primarySport"
+        label="Primary Sport"
+        value={formData.primarySport}
+        onChange={updateField('primarySport')}
+        options={SPORTS.map((sport) => ({ value: sport.toLowerCase(), label: sport }))}
+        placeholder="Select primary sport"
+      />
+    </EntityDialog>
   );
 };

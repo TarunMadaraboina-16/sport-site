@@ -2,7 +2,7 @@ import { PageLayout } from "@/components/layout/page-layout";
 import { db } from "@/db";
 import { trainer } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
-import { EntityCard } from "@/components/ui/entity-card";
+import { EntityCard } from "@/components/shared/entity-card";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata = {

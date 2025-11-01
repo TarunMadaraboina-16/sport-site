@@ -2,7 +2,7 @@
 
 import { db } from "@/db";
 import { team, TeamType } from "@/db/schema";
-import { auth } from "@/lib/auth/server";
+import { auth } from "@/lib/auth";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath, revalidateTag } from "next/cache";
@@ -111,7 +111,7 @@ export async function updateTeam(data: UpdateTeamData) {
       seasonType: data.seasonType || null,
       seasonStart: data.seasonStart || null,
       seasonEnd: data.seasonEnd || null,
-        registrationFee: data.registrationFee || null,
+      registrationFee: data.registrationFee || null,
       practiceSchedule: data.practiceSchedule || null,
       contactEmail: data.contactEmail || null,
       contactPhone: data.contactPhone || null,
