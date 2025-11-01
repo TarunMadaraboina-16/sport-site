@@ -6,7 +6,7 @@ import type { team, player, trainer, camp, tournament } from "@/db/schema";
 import { Badge } from "@/components/ui/badge";
 import { SoccerFilters } from "./soccer-filters";
 import { Loader2 } from "lucide-react";
-import { EntityCard } from "./ui/entity-card";
+import { EntityCard } from "./shared/entity-card";
 
 type SoccerData = {
   teams: (typeof team.$inferSelect)[];
