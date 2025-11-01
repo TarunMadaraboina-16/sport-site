@@ -3,14 +3,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { VerifyEmailButton } from "@/components/auth/verify-email-button";
 import { DeleteAccountDialog } from "@/components/account/delete-account-dialog";
-
-type User = {
-  name: string;
-  email: string;
-  role: string;
-  emailVerified: boolean;
-  createdAt: Date | null;
-};
+import { User } from "@/lib/auth";
 
 type ProfileCardProps = {
   user: User;
@@ -42,13 +35,9 @@ export const AccountDetailsCard = (props: ProfileCardProps) => {
     <Card>
       <CardHeader>
         <CardTitle>Account Details</CardTitle>
-        <CardDescription>Account status and role</CardDescription>
+        <CardDescription>Account status and verification</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 space-y-2">
-        <div className="flex justify-between items-center">
-          <span className="text-sm font-medium text-muted-foreground">Role</span>
-          <span className="capitalize">{props.user.role}</span>
-        </div>
         <div className="flex justify-between items-center">
           <span className="text-sm font-medium text-muted-foreground">Email Verified</span>
           <div className="flex items-center">
