@@ -2,7 +2,7 @@
 
 import { db } from "@/db";
 import { trainer, TrainerType } from "@/db/schema";
-import { auth } from "@/lib/auth/server";
+import { auth } from "@/lib/auth";
 import { eq, and } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath, revalidateTag } from "next/cache";

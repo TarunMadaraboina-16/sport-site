@@ -1,8 +1,11 @@
 import { db } from "@/db";
+import { headers as nextHeaders } from "next/headers";
+import { redirect } from "next/navigation";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { sendEmail } from "@/lib/email/resend";
 import { VerifyEmailTemplate } from "@/lib/email/templates/verify-email";
+import { cache } from "react";
 
 export const auth = betterAuth({
   baseURL: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000",
@@ -37,3 +40,20 @@ export const auth = betterAuth({
     },
   },
 });
+
+export type Session = typeof auth.$Infer.Session;
+export type User = Session["user"];
+
+// Auth utility functions
+export const getSession = cache(async (headerObject?: Headers): Promise<Session | null> => {
+  const headersToUse = headerObject || await nextHeaders();
+  return await auth.api.getSession({ headers: headersToUse });
+});
+
+export const hasSession = async (headerObject?: Headers): Promise<Session> => {
+  const session = await getSession(headerObject);
+  if (!session) {
+    redirect('/login');
+  }
+  return session;
+};

@@ -2,7 +2,7 @@
 
 import { db } from "@/db";
 import { camp } from "@/db/schema";
-import { auth } from "@/lib/auth/server";
+import { auth } from "@/lib/auth";
 import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
