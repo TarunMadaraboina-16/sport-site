@@ -26,7 +26,7 @@ type EntityDialogProps = {
 export const EntityDialog = (props: EntityDialogProps) => {
   return (
     <Dialog open={props.open} onOpenChange={props.onOpenChange}>
-      {props.trigger && <DialogTrigger asChild>{props.trigger}</DialogTrigger>}
+      {props.trigger && <DialogTrigger render={props.trigger} />}
       <DialogContent className="sm:max-w-[600px]">
         <form onSubmit={props.onSubmit}>
           <DialogHeader>
